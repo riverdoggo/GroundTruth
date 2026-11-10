@@ -1,6 +1,6 @@
 {
-  "snapshot_head": "03afab1aafc01726d6686289f34b5f8c8ebb4c82",
-  "remote_master": "0b6f5ce3bc26a1b0313ae7f726e235b64c8f2d52",
+  "snapshot_head": "7c025d5525ec7feb203834cf765274b8267618a6",
+  "remote_master": "82e5fa689ec93b3b67db052b5f2792a84b477843",
   "production_source": "889184ff8a24ac0dacd87433cc71a5405bd23b7b",
   "safety_start": "92b05c887ec084fff8af718784bcfbe3e423a0a4",
   "merge_base": "0b6f5ce3bc26a1b0313ae7f726e235b64c8f2d52",
@@ -92,6 +92,11 @@
       "predates_remediation": false
     },
     {
+      "sha": "4c356a7042913f2a6421e60cb145fe1f400e2fbd",
+      "title": "Include Stage A execution receipt in complete PR inventory",
+      "predates_remediation": false
+    },
+    {
       "sha": "4e27ebd770a1d48445f63c3ae3ddcece779c76f6",
       "title": "Cover publication failures and document controlled validation boundaries",
       "predates_remediation": false
@@ -115,6 +120,11 @@
       "sha": "69b759027505679d20f4cd4ded27e30adc0b0b02",
       "title": "Add read-only source quality calculator and Gate 1 evidence",
       "predates_remediation": true
+    },
+    {
+      "sha": "7c025d5525ec7feb203834cf765274b8267618a6",
+      "title": "Record Stage A OIDC failure and complete bootstrap cleanup",
+      "predates_remediation": false
     },
     {
       "sha": "87df85e5a7ef8ae1c53d46f13bd37cc69d0f2997",
@@ -1054,6 +1064,7 @@
       "category": "documentation",
       "originating_commits": [
         "11d80b3434da67527ec6371ab1617788764ff442",
+        "4c356a7042913f2a6421e60cb145fe1f400e2fbd",
         "5190019c2c03ee68e7c278490c063ec4d6c07e21",
         "8f6887f64bb3dd88f039cc07e3bcb5ada12eb919",
         "ab1e47c8a16c589ad6149684d8eb27fd91c2804e"
@@ -1069,7 +1080,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "35cb5b35a7c9f88ac3d0f8d905b6e3d94d166060e5aac6bd5e90e3ea92fa8a31"
+        "head": "e9a684f52fdce2155835db178082fb7efc48b23df313e5f776dd274f3ccaa7d7"
       }
     },
     {
@@ -1183,7 +1194,8 @@
       "path": "docs/publication-safety/STAGE_A_EXECUTION_20261110.md",
       "category": "documentation",
       "originating_commits": [
-        "03afab1aafc01726d6686289f34b5f8c8ebb4c82"
+        "03afab1aafc01726d6686289f34b5f8c8ebb4c82",
+        "7c025d5525ec7feb203834cf765274b8267618a6"
       ],
       "predates_remediation": false,
       "inclusion_reason": "Review provenance, operating boundaries, historical evidence or release instructions.",
@@ -1196,7 +1208,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "f6c02f2ee1bdd0aa5676e4158a5a679ee9f4dfefa2e40056f95638607764685e"
+        "head": "27d11285a557a8d6a2c86955a1fd9f7f82563ffcade4350551de690ce516a53b"
       }
     },
     {
