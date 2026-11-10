@@ -1,15 +1,20 @@
 {
-  "snapshot_head": "a70a2276dc255d398a8a628aa8745238fa4cc07a",
+  "snapshot_head": "03afab1aafc01726d6686289f34b5f8c8ebb4c82",
   "remote_master": "0b6f5ce3bc26a1b0313ae7f726e235b64c8f2d52",
   "production_source": "889184ff8a24ac0dacd87433cc71a5405bd23b7b",
   "safety_start": "92b05c887ec084fff8af718784bcfbe3e423a0a4",
   "merge_base": "0b6f5ce3bc26a1b0313ae7f726e235b64c8f2d52",
-  "file_count": 433,
+  "file_count": 434,
   "commits": [
     {
       "sha": "0327f96496416b3dd69801019fa6c10c87c9aad3",
       "title": "Improve Harta recovery, parsing and blocked access evidence",
       "predates_remediation": true
+    },
+    {
+      "sha": "03afab1aafc01726d6686289f34b5f8c8ebb4c82",
+      "title": "Record stopped Stage A attempt and verified absence of survivors",
+      "predates_remediation": false
     },
     {
       "sha": "0b3ac65648d31e53312b4581ed93212b8cf56f3a",
@@ -20,6 +25,11 @@
       "sha": "10b1a81fd8ffd02662d4e9e1cf265a2977b2e46e",
       "title": "Freeze Metrik release candidate with production public baseline and safe reference bootstrap",
       "predates_remediation": true
+    },
+    {
+      "sha": "11d80b3434da67527ec6371ab1617788764ff442",
+      "title": "Refresh complete PR inventory for regional amendment",
+      "predates_remediation": false
     },
     {
       "sha": "134cf541f9b0ef01882a390fc8fff96a2948eb27",
@@ -105,6 +115,11 @@
       "sha": "69b759027505679d20f4cd4ded27e30adc0b0b02",
       "title": "Add read-only source quality calculator and Gate 1 evidence",
       "predates_remediation": true
+    },
+    {
+      "sha": "87df85e5a7ef8ae1c53d46f13bd37cc69d0f2997",
+      "title": "Mark approved-commit CI gate passed with actual run evidence",
+      "predates_remediation": false
     },
     {
       "sha": "882bac71e243ba73a5203a93bfac6aa028185f43",
@@ -1038,6 +1053,7 @@
       "path": "docs/publication-safety/INTEGRATION_INVENTORY_20261106.json",
       "category": "documentation",
       "originating_commits": [
+        "11d80b3434da67527ec6371ab1617788764ff442",
         "5190019c2c03ee68e7c278490c063ec4d6c07e21",
         "8f6887f64bb3dd88f039cc07e3bcb5ada12eb919",
         "ab1e47c8a16c589ad6149684d8eb27fd91c2804e"
@@ -1053,13 +1069,14 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "a8faa4a40112daa19abfbea6bfc27e782e1f8f7b156ddfd8041159d1901d7ee9"
+        "head": "35cb5b35a7c9f88ac3d0f8d905b6e3d94d166060e5aac6bd5e90e3ea92fa8a31"
       }
     },
     {
       "path": "docs/publication-safety/NORTHCENTRALUS_AMENDMENT.md",
       "category": "documentation",
       "originating_commits": [
+        "87df85e5a7ef8ae1c53d46f13bd37cc69d0f2997",
         "a70a2276dc255d398a8a628aa8745238fa4cc07a",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626"
       ],
@@ -1074,7 +1091,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "82f10ea425fd6ca7d86c45d7938109a7c639363721615c1b2ea2bfd767e313a2"
+        "head": "65b7023e44292b5d3ab988fb0ff3fb6f733c61500b5d18fb47cb3fa7f5af50a6"
       }
     },
     {
@@ -1160,6 +1177,26 @@
         "master": null,
         "production": null,
         "head": "59ee0765809ef6d9aa523a7372e42043a5d50d6922152e344832a3a1f8404573"
+      }
+    },
+    {
+      "path": "docs/publication-safety/STAGE_A_EXECUTION_20261110.md",
+      "category": "documentation",
+      "originating_commits": [
+        "03afab1aafc01726d6686289f34b5f8c8ebb4c82"
+      ],
+      "predates_remediation": false,
+      "inclusion_reason": "Review provenance, operating boundaries, historical evidence or release instructions.",
+      "runtime_changes_vs_master": false,
+      "runtime_differs_from_production": false,
+      "public_release_contents_change_vs_production": false,
+      "required_for_publication_patch": false,
+      "required_to_preserve_historical_integration": false,
+      "verification": "Full final-tree regression/CI plus origin review; see COMPLETION_20261106.md",
+      "sha256": {
+        "master": null,
+        "production": null,
+        "head": "f6c02f2ee1bdd0aa5676e4158a5a679ee9f4dfefa2e40056f95638607764685e"
       }
     },
     {
