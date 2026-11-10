@@ -37,6 +37,7 @@ from groundtruth.automation.staging import (
     validate,
     validate_image_region,
 )
+from groundtruth.automation.staging_federation import validate_federation_evidence
 from groundtruth.automation.staging_fixture import build_context, generate, write_json
 from groundtruth.automation.staging_image import build_and_verify
 from groundtruth.automation.staging_resources import (
@@ -317,6 +318,7 @@ def main():
             "render",
             "render-infrastructure",
             "preflight",
+            "federation-check",
             "inspect",
             "storage-security",
             "initialize-table",
@@ -388,7 +390,7 @@ def main():
             "Unexpected binding",
         )
         m.update(bindings)
-    validate(m, now=now, allow_expired=args.mode == "cleanup")
+    validate(m, now=now, allow_expired=args.mode in {"cleanup", "federation-check"})
     if args.mode == "render-infrastructure":
         write_json(args.output, infrastructure(m))
         return
@@ -417,7 +419,12 @@ def main():
             },
         )
         return
-    if args.mode == "preflight":
+    if args.mode == "federation-check":
+        require(args.evidence is not None, "Staging federation readback evidence required")
+        result = validate_federation_evidence(
+            m, json.loads(args.evidence.read_text()).get("federation")
+        )
+    elif args.mode == "preflight":
         result = preflight(m, json.loads(args.evidence.read_text()), now=now)
     elif args.mode == "initialize-table":
         execution_gate(args, m)

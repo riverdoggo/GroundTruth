@@ -3,6 +3,7 @@
 import uuid
 
 from groundtruth.automation.deployment import cache_guard
+from groundtruth.automation.staging_federation import federation_plan as federation_plan
 from groundtruth.automation.staging_storage import JANITOR_ACTIONS, janitor_role_name
 
 
@@ -222,24 +223,4 @@ def application(m):
             "opsToken": {"type": "secureString", "minLength": 32},
         },
         "resources": [app],
-    }
-
-
-def federation_plan(m):
-    return {
-        "issuer": "https://token.actions.githubusercontent.com",
-        "audiences": ["api://AzureADTokenExchange"],
-        "deploy": {
-            "identity": m["deploy_identity_id"],
-            "subjects": ["repo:LorandPervizaj/GroundTruth:environment:azure-staging"],
-        },
-        "janitor": {
-            "identity": m["resource_group_id"]
-            + "/providers/Microsoft.ManagedIdentity/userAssignedIdentities/janitor-"
-            + m["run_id"],
-            "subjects": [
-                "repo:LorandPervizaj/GroundTruth:ref:refs/heads/master",
-                "repo:LorandPervizaj/GroundTruth:ref:refs/heads/codex/publication-integration-20261104",
-            ],
-        },
     }

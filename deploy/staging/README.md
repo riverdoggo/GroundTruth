@@ -49,11 +49,36 @@ Docker must be available for the last command. It builds/inspects local syntheti
 
 The ARM application takes only freshly generated staging `cachePassword` and `opsToken` secure parameters. An authorized future provisioning operator must supply them securely in memory without CLI arguments/logging or committed parameter files. No production secret reuse is supported. Resource creation itself remains a separately approved external operation; this CLI intentionally implements no resource creation mode.
 
+## Immutable staging federation correction, November 10
+
+Attempt `20261110-b387e91b` established the actual default-branch subject in [failed independent run 42790665637](https://github.com/LorandPervizaj/GroundTruth/actions/runs/42790665637). GitHub read-only settings report `use_default=true`, `use_immutable_subject=true` and prefix `repo:LorandPervizaj@190463140/GroundTruth@1262832125`. The generator now pins both case-sensitive names and immutable owner/repository IDs; it never switches GitHub to legacy subjects or modifies production federation.
+
+| New staging identity / context | Exact allowed subject |
+| --- | --- |
+| Janitor / default branch | `repo:LorandPervizaj@190463140/GroundTruth@1262832125:ref:refs/heads/master` |
+| Janitor / approved integration branch | `repo:LorandPervizaj@190463140/GroundTruth@1262832125:ref:refs/heads/codex/publication-integration-20261104` |
+| Deployment / protected staging environment | `repo:LorandPervizaj@190463140/GroundTruth@1262832125:environment:azure-staging` |
+
+Each credential must use exactly issuer `https://token.actions.githubusercontent.com` and one audience `api://AzureADTokenExchange`. Comparisons for issuer/audience/subject are case-sensitive, with no wildcard, trailing-slash alias, extra audience or alternate branch/environment. Azure ARM identity IDs alone are compared case-insensitively. The environment subject does not itself encode a branch; the protected `azure-staging` environment's branch restrictions/manual review remain mandatory external prerequisites.
+
+`staging_federation.py` checks supplied read-only evidence in the existing preflight JSON's `federation` object. Supply `repository` from the exact repository API (full name, numeric ID and owner login/ID), `oidc_settings` from `GET repos/LorandPervizaj/GroundTruth/actions/oidc/customization/sub`, and a `credentials` list of exactly three normalized actual new Azure FIC readbacks. Each record contains `identity` (parent managed-identity ARM ID), `issuer`, `audiences` and `subject`. Read the individual credential properties for all three contexts; do not infer integration/deployment credentials from a successful master login. Missing/duplicate/extra credentials, role/identity swaps, wrong IDs, custom/legacy settings and claim mismatches fail closed.
+
+For offline checking, including expired historical manifests:
+
+```powershell
+uv run python scripts/azure/staging.py federation-check --manifest <run.json> --evidence <readback.json> --output <configuration-receipt.json>
+```
+
+This command makes no external calls and reports `live_login_tested=false`; it verifies supplied configuration, not a JWT signature or a successful Azure login. Offline fixtures must never be substituted for actual future preflight readbacks. The failed run remains failed and the fixed independent janitor still needs a separately approved live verification. No installation, trust change, provisioning, spending or Stage A restart is authorized by this correction.
+
+Sources: [GitHub immutable subject format](https://docs.github.com/en/actions/reference/security/oidc), [Microsoft immutable-subject migration](https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-github-immutable-subjects), [case-sensitive federation matching](https://learn.microsoft.com/en-us/graph/api/resources/federatedidentitycredentials-overview?view=graph-rest-1.0).
+
 ## Preflight evidence contract
 
 `preflight --manifest <bound-manifest.json> --evidence <captured-evidence.json> --output <receipt.json>` requires:
 
 - Explicit spending, provisioning and janitor-installation approvals; same subscription, `region=northcentralus`, registered providers, `quota_environment_id` equal to the exact new manifest environment ID, and numeric `quota_vcpu_available >= 3` from that environment's Consumption usage readback. A regional 0/1 environment count is insufficient.
+- Exact immutable repository identity/settings and all three actual FIC readbacks in `federation`, checked independently as above.
 - Actual default-branch janitor installation, active workflow, a successful independent verification run, 15-minute schedule, and exact manifest hash.
 - Verified cleanup permission at only the exact staging group; new distinct runtime/deploy/cleanup principals with no production access; Table permission scoped only to the new table and deployment permission only to the new app.
 - A UTC-stamped USD retail quote at most 24 hours old for the exact approved meters. Rate increases beyond 1% or a four-hour estimate above USD 2 fail; the USD 3 authorization is not a real-time provider cap.

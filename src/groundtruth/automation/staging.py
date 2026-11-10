@@ -11,6 +11,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from groundtruth.automation.deployment import DIGEST, SHA, cache_guard, fingerprint, require
+from groundtruth.automation.staging_federation import validate_federation_evidence
 from groundtruth.automation.staging_fixture import no_production
 
 SUBSCRIPTION = "c73c2fd1-9b7f-4221-a868-757128f2e416"
@@ -312,6 +313,7 @@ def preflight(m: dict, evidence: dict, *, now: datetime) -> dict:
         and cores >= 3,
         "Subscription/provider/quota preflight failed",
     )
+    validate_federation_evidence(m, evidence.get("federation"))
     janitor = evidence.get("janitor", {})
     require(
         janitor.get("default_branch_installed") is True

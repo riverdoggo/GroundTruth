@@ -1,3 +1,11 @@
+# Staging federation correction preparation — November 10, 2026
+
+The staging-only generator now uses the immutable owner/repository prefix established by the failed run below. A fail-closed configuration validator checks repository IDs/settings and all three exact issuer/audience/subject/identity readbacks; preflight requires that evidence. Tests cover each default-branch, integration-branch and protected-environment credential independently, including legacy names, wrong IDs, case/issuer/audience/context mismatches, wildcard trust and incomplete/duplicate credential sets. See `deploy/staging/README.md` for the evidence contract and separate retry prerequisites.
+
+This is preparation only. The failed run below remains **FAIL**; the corrected independent janitor and all real rollout tests remain **NOT EXECUTED**. No Azure identity/federation, GitHub OIDC setting, janitor installation, resource allocation, production gate or spending change is part of this correction. The exact corrected source SHA and actual test/CI receipts are recorded in PR #20's final correction summary; execution requires a new approval of that full SHA. The original approval of `11d80b3` does not cover corrected execution.
+
+---
+
 # Stage A attempt 2 — November 10, 2026
 
 **FAIL: independent janitor OIDC verification failed. Owned bootstrap and temporary GitHub configuration fully removed; no environment or paid workload was allocated.** Application deployment/rollback tests remain incomplete. No retry, federation-rule change, region/size change or spending extension was performed.

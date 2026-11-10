@@ -152,6 +152,163 @@ def manifest():
     )
 
 
+def federation_evidence(m):
+    observed = json.loads((ROOT / "tests/fixtures/staging_oidc_20261110.json").read_text())
+    subjects = observed["required_subjects"]
+    janitor = (
+        m["resource_group_id"]
+        + "/providers/Microsoft.ManagedIdentity/userAssignedIdentities/janitor-"
+        + m["run_id"]
+    )
+    credentials = []
+    for context, identity in (
+        ("janitor_default_branch", janitor),
+        ("janitor_integration_branch", janitor),
+        ("deploy_environment", m["deploy_identity_id"]),
+    ):
+        credentials.append(
+            {
+                "identity": identity,
+                "subject": subjects[context],
+                "issuer": observed["observed_master_token"]["issuer"],
+                "audiences": observed["observed_master_token"]["audiences"].copy(),
+            }
+        )
+    return {
+        "repository": observed["repository"],
+        "oidc_settings": observed["oidc_settings"],
+        "credentials": credentials,
+    }
+
+
+@pytest.mark.parametrize("index", [0, 1, 2], ids=["default-janitor", "integration", "staging-env"])
+def test_each_federation_subject_matches_immutable_evidence(manifest, index):
+    from groundtruth.automation.staging_federation import (
+        federation_plan,
+        validate_federation_evidence,
+    )
+
+    observed = federation_evidence(manifest)
+    credential = observed["credentials"][index]
+    plan = federation_plan(manifest)
+    role = "deploy" if index == 2 else "janitor"
+    assert credential["identity"] == plan[role]["identity"]
+    assert credential["subject"] in plan[role]["subjects"]
+    assert credential["issuer"] == plan["issuer"]
+    assert credential["audiences"] == plan["audiences"]
+    assert validate_federation_evidence(manifest, observed)["credential_count"] == 3
+
+
+@pytest.mark.parametrize("index", [0, 1, 2], ids=["default-janitor", "integration", "staging-env"])
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "name_only",
+        "owner_id",
+        "repository_id",
+        "name_case",
+        "context_case",
+        "branch",
+        "environment",
+        "wildcard",
+        "issuer",
+        "issuer_case",
+        "issuer_slash",
+        "audience",
+        "audience_case",
+        "extra_audience",
+        "identity",
+        "identity_swap",
+    ],
+)
+def test_federation_rejects_mismatched_trust_for_each_subject(manifest, index, fault):
+    from groundtruth.automation.staging_federation import validate_federation_evidence
+
+    observed = federation_evidence(manifest)
+    credential = observed["credentials"][index]
+    if fault == "name_only":
+        credential["subject"] = (
+            credential["subject"].replace("@190463140", "").replace("@1262832125", "")
+        )
+    if fault == "owner_id":
+        credential["subject"] = credential["subject"].replace("190463140", "190463141")
+    if fault == "repository_id":
+        credential["subject"] = credential["subject"].replace("1262832125", "1262832126")
+    if fault == "name_case":
+        credential["subject"] = credential["subject"].replace("GroundTruth", "groundtruth")
+    if fault == "context_case":
+        credential["subject"] = (
+            credential["subject"]
+            .replace(":ref:", ":REF:")
+            .replace(":environment:", ":Environment:")
+        )
+    if fault == "branch":
+        credential["subject"] = (
+            observed["oidc_settings"]["sub_claim_prefix"] + ":ref:refs/heads/main"
+        )
+    if fault == "environment":
+        credential["subject"] = (
+            observed["oidc_settings"]["sub_claim_prefix"] + ":environment:azure-beta"
+        )
+    if fault == "wildcard":
+        credential["subject"] = observed["oidc_settings"]["sub_claim_prefix"] + ":*"
+    if fault == "issuer":
+        credential["issuer"] = "https://attacker.invalid"
+    if fault == "issuer_case":
+        credential["issuer"] = credential["issuer"].upper()
+    if fault == "issuer_slash":
+        credential["issuer"] += "/"
+    if fault == "audience":
+        credential["audiences"] = ["api://wrong"]
+    if fault == "audience_case":
+        credential["audiences"] = ["api://azureadtokenexchange"]
+    if fault == "extra_audience":
+        credential["audiences"].append("api://wrong")
+    if fault == "identity":
+        credential["identity"] = "/production/identity"
+    if fault == "identity_swap":
+        credential["identity"] = observed["credentials"][0 if index == 2 else 2]["identity"]
+    with pytest.raises(ValueError, match="federation"):
+        validate_federation_evidence(manifest, observed)
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "owner_id",
+        "repository_id",
+        "immutable_off",
+        "custom_subject",
+        "prefix",
+        "missing",
+        "duplicate",
+        "extra",
+    ],
+)
+def test_federation_rejects_unverified_repository_settings_or_credential_set(manifest, fault):
+    from groundtruth.automation.staging_federation import validate_federation_evidence
+
+    observed = federation_evidence(manifest)
+    if fault == "owner_id":
+        observed["repository"]["owner"]["id"] += 1
+    if fault == "repository_id":
+        observed["repository"]["id"] += 1
+    if fault == "immutable_off":
+        observed["oidc_settings"]["use_immutable_subject"] = False
+    if fault == "custom_subject":
+        observed["oidc_settings"]["use_default"] = False
+    if fault == "prefix":
+        observed["oidc_settings"]["sub_claim_prefix"] = "repo:LorandPervizaj/GroundTruth"
+    if fault == "missing":
+        observed["credentials"].pop()
+    if fault == "duplicate":
+        observed["credentials"][1] = observed["credentials"][0]
+    if fault == "extra":
+        observed["credentials"].append(observed["credentials"][0])
+    with pytest.raises(ValueError, match="federation"):
+        validate_federation_evidence(manifest, observed)
+
+
 def evidence(m):
     return {
         "subscription": staging.SUBSCRIPTION,
@@ -159,6 +316,7 @@ def evidence(m):
         "quota_environment_id": m["environment_id"],
         "providers_registered": True,
         "quota_vcpu_available": 3,
+        "federation": federation_evidence(m),
         "janitor": {
             "default_branch_installed": True,
             "workflow_active": True,
@@ -186,6 +344,65 @@ def evidence(m):
             "egress_gb": 0.1,
         },
     }
+
+
+@pytest.mark.parametrize("legacy", [False, True], ids=["immutable", "legacy-denied"])
+def test_offline_federation_cli_checks_without_external_calls(
+    manifest, tmp_path, monkeypatch, legacy
+):
+    import importlib.util
+    import sys
+
+    # Historical trust can be checked offline after expiry; execution gates stay closed.
+    now = datetime.now(UTC) - timedelta(days=1)
+    manifest.update(
+        created_at=now.isoformat(),
+        expires_at=(now + timedelta(hours=2)).isoformat(),
+        cleanup_deadline=(now + timedelta(hours=4)).isoformat(),
+    )
+    observed = federation_evidence(manifest)
+    if legacy:
+        observed["credentials"][0]["subject"] = (
+            "repo:LorandPervizaj/GroundTruth:ref:refs/heads/master"
+        )
+    write_json(tmp_path / "run.json", manifest)
+    write_json(tmp_path / "evidence.json", {"federation": observed})
+    monkeypatch.syspath_prepend(str(ROOT / "scripts/azure"))
+    spec = importlib.util.spec_from_file_location(
+        "stage_cli_federation_test", ROOT / "scripts/azure/staging.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    def external_call_forbidden(*args):
+        pytest.fail("Offline federation validation must not call Azure, GitHub, Git or Docker")
+
+    monkeypatch.setattr(module, "run", external_call_forbidden)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "staging.py",
+            "federation-check",
+            "--manifest",
+            str(tmp_path / "run.json"),
+            "--evidence",
+            str(tmp_path / "evidence.json"),
+            "--output",
+            str(tmp_path / "receipt.json"),
+        ],
+    )
+    if legacy:
+        with pytest.raises(ValueError, match="federation"):
+            module.main()
+        assert not (tmp_path / "receipt.json").exists()
+    else:
+        module.main()
+        assert json.loads((tmp_path / "receipt.json").read_text()) == {
+            "configuration": "validated",
+            "credential_count": 3,
+            "live_login_tested": False,
+        }
 
 
 def test_fixture_is_deterministic_and_passes_real_release_verifier(tmp_path, monkeypatch):
@@ -271,7 +488,18 @@ def test_default_preflight_denies_and_approved_preflight_costs(manifest):
 
 
 @pytest.mark.parametrize(
-    "fault", ["janitor", "permissions", "price", "quota", "principal", "budget", "cpu", "expiry"]
+    "fault",
+    [
+        "janitor",
+        "permissions",
+        "price",
+        "quota",
+        "principal",
+        "budget",
+        "cpu",
+        "expiry",
+        "federation",
+    ],
 )
 def test_incomplete_or_costly_preflight_denies(manifest, fault):
     manifest["approval"] = dict.fromkeys(manifest["approval"], True)
@@ -292,6 +520,8 @@ def test_incomplete_or_costly_preflight_denies(manifest, fault):
         manifest["limits"]["cpu"] = 2
     if fault == "expiry":
         manifest["expires_at"] = (NOW - timedelta(seconds=1)).isoformat()
+    if fault == "federation":
+        e.pop("federation")
     with pytest.raises(ValueError):
         staging.preflight(manifest, e, now=NOW)
 
