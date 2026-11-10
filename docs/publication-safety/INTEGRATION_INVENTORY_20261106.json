@@ -1,10 +1,10 @@
 {
-  "snapshot_head": "7c025d5525ec7feb203834cf765274b8267618a6",
+  "snapshot_head": "76378be87c3cb6d141a236402d11db2cb8557213",
   "remote_master": "82e5fa689ec93b3b67db052b5f2792a84b477843",
   "production_source": "889184ff8a24ac0dacd87433cc71a5405bd23b7b",
   "safety_start": "92b05c887ec084fff8af718784bcfbe3e423a0a4",
   "merge_base": "0b6f5ce3bc26a1b0313ae7f726e235b64c8f2d52",
-  "file_count": 434,
+  "file_count": 436,
   "commits": [
     {
       "sha": "0327f96496416b3dd69801019fa6c10c87c9aad3",
@@ -122,6 +122,11 @@
       "predates_remediation": true
     },
     {
+      "sha": "76378be87c3cb6d141a236402d11db2cb8557213",
+      "title": "Pin staging federation to exact immutable GitHub OIDC subjects",
+      "predates_remediation": false
+    },
+    {
       "sha": "7c025d5525ec7feb203834cf765274b8267618a6",
       "title": "Record Stage A OIDC failure and complete bootstrap cleanup",
       "predates_remediation": false
@@ -234,6 +239,11 @@
     {
       "sha": "ec85c0a503f0c995bff85245c71c2a3ab77f69d7",
       "title": "Enforce independent activation gates and prepare isolated staging approval",
+      "predates_remediation": false
+    },
+    {
+      "sha": "ef939fbcaa31057f07c1825164960078c662fe03",
+      "title": "Refresh provenance after controlled janitor installation and removal",
       "predates_remediation": false
     },
     {
@@ -590,6 +600,7 @@
       "path": "deploy/staging/README.md",
       "category": "publication_deployment_safety",
       "originating_commits": [
+        "76378be87c3cb6d141a236402d11db2cb8557213",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
       ],
@@ -604,7 +615,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "d7bc52d74056f1a43b9de54138c4a75c3bfc37aa9806e9d61c216d4d786fc31e"
+        "head": "af6f6eba6c846fffdfc32f578ae4f405ffbc47b73250722d5a5238d250d042cf"
       }
     },
     {
@@ -1067,7 +1078,8 @@
         "4c356a7042913f2a6421e60cb145fe1f400e2fbd",
         "5190019c2c03ee68e7c278490c063ec4d6c07e21",
         "8f6887f64bb3dd88f039cc07e3bcb5ada12eb919",
-        "ab1e47c8a16c589ad6149684d8eb27fd91c2804e"
+        "ab1e47c8a16c589ad6149684d8eb27fd91c2804e",
+        "ef939fbcaa31057f07c1825164960078c662fe03"
       ],
       "predates_remediation": false,
       "inclusion_reason": "Review provenance, operating boundaries, historical evidence or release instructions.",
@@ -1080,7 +1092,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "e9a684f52fdce2155835db178082fb7efc48b23df313e5f776dd274f3ccaa7d7"
+        "head": "5cd7c8afe77d8ce9cc0ccad4cc4a33ddd4676454e6729aaf1d14f5e3fbbd908f"
       }
     },
     {
@@ -1195,6 +1207,7 @@
       "category": "documentation",
       "originating_commits": [
         "03afab1aafc01726d6686289f34b5f8c8ebb4c82",
+        "76378be87c3cb6d141a236402d11db2cb8557213",
         "7c025d5525ec7feb203834cf765274b8267618a6"
       ],
       "predates_remediation": false,
@@ -1208,13 +1221,14 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "27d11285a557a8d6a2c86955a1fd9f7f82563ffcade4350551de690ce516a53b"
+        "head": "ec7233a4421c0272fa2e0619ce467a6f4ad87383abaf32fccb2e7cef07b5dc3c"
       }
     },
     {
       "path": "docs/publication-safety/STAGING_APPROVAL_PLAN.md",
       "category": "documentation",
       "originating_commits": [
+        "76378be87c3cb6d141a236402d11db2cb8557213",
         "8b8f3e9da56620f1a841aa3bc8a3ca38491ce10d",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d",
@@ -1231,7 +1245,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "6deea90784e2cc5cf05fffccb01ee415926dc24614e59302af8c1b2918d44baa"
+        "head": "a68c6f53d2c9a95746af535747255f7a8cd8b63790982575b5c51f096bce1a9c"
       }
     },
     {
@@ -7005,6 +7019,7 @@
       "category": "publication_deployment_safety",
       "originating_commits": [
         "351c70e2802f47910490278c669c1ee130668e46",
+        "76378be87c3cb6d141a236402d11db2cb8557213",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
       ],
@@ -7019,7 +7034,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "f8655c10e6dd430a21ab7f177cd9b350fa9c6f1ae5da75ee99cbb11c169566db"
+        "head": "6d6c6fb59d908a17ddff271e9bde387dc397e94a0ec9a5dbb7c814d37091110f"
       }
     },
     {
@@ -7685,6 +7700,7 @@
       "path": "src/groundtruth/automation/staging.py",
       "category": "publication_deployment_safety",
       "originating_commits": [
+        "76378be87c3cb6d141a236402d11db2cb8557213",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
       ],
@@ -7699,7 +7715,27 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "8929936299815930e7b4d5566e4eb3133dc0fa41f795d23926f3b1aa67dde2af"
+        "head": "b9a1b261e955a79bf4b0013c885a0a1b4ee5ac114d55f08f6e3aeddbea21224f"
+      }
+    },
+    {
+      "path": "src/groundtruth/automation/staging_federation.py",
+      "category": "publication_deployment_safety",
+      "originating_commits": [
+        "76378be87c3cb6d141a236402d11db2cb8557213"
+      ],
+      "predates_remediation": false,
+      "inclusion_reason": "Explicit approval, immutable provenance, scoped deployment/staging and verified recovery.",
+      "runtime_changes_vs_master": true,
+      "runtime_differs_from_production": true,
+      "public_release_contents_change_vs_production": false,
+      "required_for_publication_patch": true,
+      "required_to_preserve_historical_integration": false,
+      "verification": "Full final-tree regression/CI plus origin review; see COMPLETION_20261106.md",
+      "sha256": {
+        "master": null,
+        "production": null,
+        "head": "3c6a3535b1417edac1af009b7b90067cbd39695bb1921cb3e78f97e95b78d570"
       }
     },
     {
@@ -7749,6 +7785,7 @@
       "path": "src/groundtruth/automation/staging_resources.py",
       "category": "publication_deployment_safety",
       "originating_commits": [
+        "76378be87c3cb6d141a236402d11db2cb8557213",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
       ],
       "predates_remediation": false,
@@ -7762,7 +7799,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "4149475d53300c818a5f3d709c990674824d0aa67e0c6e4aebbb355df16955bd"
+        "head": "254148ede16008c156570239ce9aaeefe79516ab3dbd2ed49b39385c6a8d00ea"
       }
     },
     {
@@ -8626,6 +8663,26 @@
       }
     },
     {
+      "path": "tests/fixtures/staging_oidc_20261110.json",
+      "category": "tests_fixtures",
+      "originating_commits": [
+        "76378be87c3cb6d141a236402d11db2cb8557213"
+      ],
+      "predates_remediation": false,
+      "inclusion_reason": "Regression/fixture evidence, including historical release verification tools; not deployment entrypoints.",
+      "runtime_changes_vs_master": false,
+      "runtime_differs_from_production": false,
+      "public_release_contents_change_vs_production": false,
+      "required_for_publication_patch": false,
+      "required_to_preserve_historical_integration": false,
+      "verification": "Full final-tree regression/CI plus origin review; see COMPLETION_20261106.md",
+      "sha256": {
+        "master": null,
+        "production": null,
+        "head": "fea925a23b9b2a24a7a51b70630a36f8d29aebdf6785df272905eee9e6d130ac"
+      }
+    },
+    {
       "path": "tests/fixtures/unit_price_arithmetic.json",
       "category": "tests_fixtures",
       "originating_commits": [
@@ -9229,6 +9286,7 @@
       "originating_commits": [
         "351c70e2802f47910490278c669c1ee130668e46",
         "49eee1adccf61fb0972210bbea447139200c055a",
+        "76378be87c3cb6d141a236402d11db2cb8557213",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
       ],
@@ -9243,7 +9301,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "47cb7f442943011223bf889dee71649f612c00e0e790507e2206e6e8b32e5f70"
+        "head": "306cf2a5943da380019179dc640e1cfa3a4244b5cb54b652ec1897c95d0b3af6"
       }
     },
     {
