@@ -4,6 +4,7 @@ import uuid
 
 from groundtruth.automation.deployment import cache_guard
 from groundtruth.automation.staging_federation import federation_plan as federation_plan
+from groundtruth.automation.staging_logging import validate_bootstrap_logging
 from groundtruth.automation.staging_storage import JANITOR_ACTIONS, janitor_role_name
 
 
@@ -121,7 +122,6 @@ def infrastructure(m):
             "location": m["region"],
             "tags": tags,
             "properties": {
-                "appLogsConfiguration": {"destination": "none"},
                 "workloadProfiles": [{"name": "Consumption", "workloadProfileType": "Consumption"}],
             },
         },
@@ -163,11 +163,13 @@ def infrastructure(m):
             "properties": {},
         },
     ]
-    return {
+    template = {
         "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
         "contentVersion": "1.0.0.0",
         "resources": resources,
     }
+    validate_bootstrap_logging(template)
+    return template
 
 
 def application(m):

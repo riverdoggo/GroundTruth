@@ -309,6 +309,23 @@ def test_federation_rejects_unverified_repository_settings_or_credential_set(man
         validate_federation_evidence(manifest, observed)
 
 
+def logging_evidence(m):
+    return {
+        "environment": {
+            "id": m["environment_id"],
+            "location": "northcentralus",
+            "properties": {
+                "provisioningState": "Succeeded",
+                "workloadProfiles": [{"name": "Consumption", "workloadProfileType": "Consumption"}],
+            },
+        },
+        "resource_group_id": m["resource_group_id"],
+        "inventory_complete": True,
+        "diagnostic_settings": [],
+        "resources": [{"id": m["environment_id"], "type": "Microsoft.App/managedEnvironments"}],
+    }
+
+
 def evidence(m):
     return {
         "subscription": staging.SUBSCRIPTION,
@@ -317,6 +334,7 @@ def evidence(m):
         "providers_registered": True,
         "quota_vcpu_available": 3,
         "federation": federation_evidence(m),
+        "logging": logging_evidence(m),
         "janitor": {
             "default_branch_installed": True,
             "workflow_active": True,
@@ -499,6 +517,7 @@ def test_default_preflight_denies_and_approved_preflight_costs(manifest):
         "cpu",
         "expiry",
         "federation",
+        "logging",
     ],
 )
 def test_incomplete_or_costly_preflight_denies(manifest, fault):
@@ -522,6 +541,8 @@ def test_incomplete_or_costly_preflight_denies(manifest, fault):
         manifest["expires_at"] = (NOW - timedelta(seconds=1)).isoformat()
     if fault == "federation":
         e.pop("federation")
+    if fault == "logging":
+        e.pop("logging")
     with pytest.raises(ValueError):
         staging.preflight(manifest, e, now=NOW)
 

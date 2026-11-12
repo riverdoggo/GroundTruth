@@ -73,12 +73,29 @@ This command makes no external calls and reports `live_login_tested=false`; it v
 
 Sources: [GitHub immutable subject format](https://docs.github.com/en/actions/reference/security/oidc), [Microsoft immutable-subject migration](https://learn.microsoft.com/en-us/entra/workload-id/workload-identities-github-immutable-subjects), [case-sensitive federation matching](https://learn.microsoft.com/en-us/graph/api/resources/federatedidentitycredentials-overview?view=graph-rest-1.0).
 
+## Disabled-logging request correction, November 12
+
+Live run `20261112-df355a39` successfully verified immutable OIDC authentication and the independent janitor ([43190183871](https://github.com/LorandPervizaj/GroundTruth/actions/runs/43190183871)), then Azure rejected the literal `appLogsConfiguration.destination="none"` in API `2024-03-01`. The corrected ARM resource **omits `appLogsConfiguration` entirely**. Its environment properties contain only the unchanged Consumption workload profile. No JSON-null/empty-object substitution, Log Analytics/Azure Monitor destination, workspace, diagnostic export or extra service is generated. The manifest's internal `features.log_destination="none"` remains a policy label and is not serialized as an ARM destination.
+
+The official [versioned ARM schema](https://learn.microsoft.com/en-us/azure/templates/microsoft.app/2024-03-01/managedenvironments) makes the property optional. [Azure CLI source](https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/azure/cli/command_modules/containerapp/containerapp_env_decorator.py) maps its `none` option to a non-string null value; CLI option spelling is not the wire contract. We deliberately choose omission, rather than blindly copying a null or empty configuration. Local Draft4 validation against a pinned official schema snapshot accepts the corrected resource; it also accepts the historically rejected literal. **Schema validity does not establish that the live provider will accept omission.** No Azure validation/deployment call was made during this correction.
+
+`staging_logging.py` enforces omission in rendered requests and rejects extra/nested bootstrap services. Preflight now also requires `logging` evidence: the actual new environment ARM readback, exact `resource_group_id`, `inventory_complete=true`, complete actual `resources` (`id` and `type` from all resource-list pages), and `diagnostic_settings=[]` from the environment's actual diagnostic-settings GET. Do not infer absence of diagnostic exports from generic resource inventory alone. Retain those source responses. The checker requires the correct environment/region, Succeeded state, one Consumption profile, no persistent destination or monitoring connections, an actual environment inventory entry, no extra paid logging/service resources, and no diagnostic exports.
+
+Readback may normalize omission to absent/null/empty config or destination `none`; the checker accepts those **readback-only** forms only without a configured sink. None is permitted as a request substitute. Unknown destinations/configuration, connected workspaces, instrumentation, telemetry exporters, unexpected resources, missing/incomplete inventory or missing diagnostics readback fail closed.
+
+```powershell
+uv run python scripts/azure/staging.py logging-check --manifest <run.json> --evidence <actual-readback.json> --output <logging-receipt.json>
+```
+
+This offline command checks supplied configuration/inventory, including historical expired manifests; it makes no Azure/GitHub call and does not itself prove resource-provider acceptance. Future execution requires a new exact-source approval. After the single approved environment PUT succeeds, capture and validate actual logging state, diagnostics and resource inventory **before registry/storage/application workloads**, along with the environment's own three available Consumption cores. Inspect any provider-reported managed infrastructure group/linked resources too; unexpected paid services or a repeated provider rejection mean stop and owned cleanup, never a silent logging fallback. The verified OIDC/janitor code, region, budgets, time limits, data and isolation policies are unchanged.
+
 ## Preflight evidence contract
 
 `preflight --manifest <bound-manifest.json> --evidence <captured-evidence.json> --output <receipt.json>` requires:
 
 - Explicit spending, provisioning and janitor-installation approvals; same subscription, `region=northcentralus`, registered providers, `quota_environment_id` equal to the exact new manifest environment ID, and numeric `quota_vcpu_available >= 3` from that environment's Consumption usage readback. A regional 0/1 environment count is insufficient.
 - Exact immutable repository identity/settings and all three actual FIC readbacks in `federation`, checked independently as above.
+- Actual successful environment logging/diagnostics/full-inventory readbacks in `logging`, validated as above before workloads.
 - Actual default-branch janitor installation, active workflow, a successful independent verification run, 15-minute schedule, and exact manifest hash.
 - Verified cleanup permission at only the exact staging group; new distinct runtime/deploy/cleanup principals with no production access; Table permission scoped only to the new table and deployment permission only to the new app.
 - A UTC-stamped USD retail quote at most 24 hours old for the exact approved meters. Rate increases beyond 1% or a four-hour estimate above USD 2 fail; the USD 3 authorization is not a real-time provider cap.

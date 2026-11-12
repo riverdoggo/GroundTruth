@@ -1,3 +1,11 @@
+# Disabled-logging correction preparation — November 12, 2026
+
+The staging ARM generator now omits optional `appLogsConfiguration` entirely. Guards reject the previously rejected literal string, null/empty substitutions, persistent logging sinks and additional bootstrap services. A read-only logging/inventory checker and preflight gate require actual successful environment properties, complete resource inventory and empty diagnostic-settings readback before workloads. Regression cases retain the exact failed request/response below. The immutable OIDC and independent janitor implementations remain unchanged.
+
+Both the corrected omission and the historically rejected literal pass the published versioned ARM schema. That discrepancy is preserved in the schema-validation receipt: static validation is not a claim of provider acceptance. Exact corrected SHA, test/CI links and preparation receipts are recorded in PR #20's final correction summary. No Azure resources/validation calls, janitor installation, spending, settings/gate changes or Stage A restart occur during this correction. The actual November 12 attempt below remains **FAIL**; only its prior live OIDC/janitor verification is PASS. Environment allocation and rollout tests still require a separately approved live attempt at the corrected full SHA. If that single request is rejected again, stop with the exact response; do not silently enable another logging service.
+
+---
+
 # Stage A corrected-source retry — November 12, 2026
 
 **FAIL: Azure rejected the single environment request at logging-configuration validation. Complete owned cleanup verified. Corrected OIDC authentication and independent janitor verification passed live. No template change or allocation retry occurred.**
