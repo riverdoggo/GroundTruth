@@ -1,5 +1,5 @@
 {
-  "snapshot_head": "081021625c572b8b35af1cb56ede6cf933a3cc26",
+  "snapshot_head": "4e4c20dd251df4f7e33725a97b2db1c19d28511a",
   "remote_master": "c508405957b3eefd7b13d375cb5662b423c378a6",
   "production_source": "889184ff8a24ac0dacd87433cc71a5405bd23b7b",
   "safety_start": "92b05c887ec084fff8af718784bcfbe3e423a0a4",
@@ -122,8 +122,18 @@
       "predates_remediation": false
     },
     {
+      "sha": "4d6dc773b88f6424d3a43782a4bf8fd86019106c",
+      "title": "Record quota investigation provenance and preservation readbacks",
+      "predates_remediation": false
+    },
+    {
       "sha": "4e27ebd770a1d48445f63c3ae3ddcece779c76f6",
       "title": "Cover publication failures and document controlled validation boundaries",
+      "predates_remediation": false
+    },
+    {
+      "sha": "4e4c20dd251df4f7e33725a97b2db1c19d28511a",
+      "title": "Give CI secret scanner explicit read-only PR access",
       "predates_remediation": false
     },
     {
@@ -345,6 +355,7 @@
       "category": "ci_tooling",
       "originating_commits": [
         "166fbe6243ff04029c2686ade1f806fe16e6ab2e",
+        "4e4c20dd251df4f7e33725a97b2db1c19d28511a",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
       ],
       "predates_remediation": false,
@@ -358,7 +369,7 @@
       "sha256": {
         "master": "ba77ce4295a6dbe02431c717a1e03114cd2df345268c870096c8157db691c2b5",
         "production": "ba77ce4295a6dbe02431c717a1e03114cd2df345268c870096c8157db691c2b5",
-        "head": "a5bd09c698e484e123acd3179af1323bf4450098dcc6638a135b704b23db7635"
+        "head": "f1d3408074dc2e3f73798d5085fa91f97bc20b5fb2c2557ec12d6bab5d4868b4"
       }
     },
     {
@@ -1121,6 +1132,7 @@
         "2160ea01416e1022afb7dc4bc0746a00c94445ec",
         "217ef0d00dd06af195f92bb3fc6385e0ae39e7f7",
         "4c356a7042913f2a6421e60cb145fe1f400e2fbd",
+        "4d6dc773b88f6424d3a43782a4bf8fd86019106c",
         "5190019c2c03ee68e7c278490c063ec4d6c07e21",
         "8f6887f64bb3dd88f039cc07e3bcb5ada12eb919",
         "ab1e47c8a16c589ad6149684d8eb27fd91c2804e",
@@ -1138,7 +1150,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "21d03b101c8435ccbf5de5c6299ee64f82ef70665eec359781c34f6c7a0efe37"
+        "head": "9ef32cc5f00921aa4b80826747d4448d4e8b87502697bae9098191706f959402"
       }
     },
     {
@@ -1209,7 +1221,9 @@
       "path": "docs/publication-safety/QUOTA_OBSERVABILITY_20261112.md",
       "category": "documentation",
       "originating_commits": [
-        "081021625c572b8b35af1cb56ede6cf933a3cc26"
+        "081021625c572b8b35af1cb56ede6cf933a3cc26",
+        "4d6dc773b88f6424d3a43782a4bf8fd86019106c",
+        "4e4c20dd251df4f7e33725a97b2db1c19d28511a"
       ],
       "predates_remediation": false,
       "inclusion_reason": "Review provenance, operating boundaries, historical evidence or release instructions.",
@@ -1222,7 +1236,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "5918f906365ec8f6ee15d175b0dae62953024f70bb27a38e2e4224ef5c6cd352"
+        "head": "35c8b8e3780242b7d7edf34743a1d19f56b69c458798ee06a19325311c242c67"
       }
     },
     {
