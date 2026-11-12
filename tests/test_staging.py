@@ -326,6 +326,32 @@ def logging_evidence(m):
     }
 
 
+def quota_evidence(m):
+    return {
+        "environment_id": m["environment_id"],
+        "region": m["region"],
+        "api_version": "2025-07-01",
+        "checked_at": m["created_at"],
+        "pages": [
+            {
+                "request_url": "https://management.azure.com"
+                + m["environment_id"]
+                + "/usages?api-version=2025-07-01",
+                "http_status": 200,
+                "response": {
+                    "value": [
+                        {
+                            "name": {"value": "ManagedEnvironmentConsumptionCores"},
+                            "limit": 3.75,
+                            "currentValue": 0.75,
+                        }
+                    ]
+                },
+            }
+        ],
+    }
+
+
 def evidence(m):
     return {
         "subscription": staging.SUBSCRIPTION,
@@ -333,6 +359,7 @@ def evidence(m):
         "quota_environment_id": m["environment_id"],
         "providers_registered": True,
         "quota_vcpu_available": 3,
+        "quota": quota_evidence(m),
         "federation": federation_evidence(m),
         "logging": logging_evidence(m),
         "janitor": {

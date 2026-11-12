@@ -1,3 +1,7 @@
+# Stage A quota investigation — November 12, 2026
+
+**BLOCKED; no new Azure execution.** Read-only investigation and a stricter staging-only raw-quota validator are documented in [QUOTA_OBSERVABILITY_20261112.md](QUOTA_OBSERVABILITY_20261112.md). CLI 2.85.0 uses usage API 2025-07-01; three direct REST versions and native CLI return usable records on production, explicitly not staging-capacity proof. The deleted staging environment had only one empty observation about 67 seconds after Succeeded. Root cause remains unresolved; no full retry is technically justified without further service guidance or a separately approved bounded quota-only experiment. All mandatory deployment/rollback tests below remain unexecuted.
+
 # Stage A omitted-logging attempt — November 12, 2026
 
 **FAIL overall at the three-available-Consumption-cores gate. The corrected ARM environment request was accepted, actual no-persistent-logging checks passed, and the new environment was subsequently deleted with full owned cleanup verified. No workloads or rollout tests were started.**

@@ -41,6 +41,7 @@ from groundtruth.automation.staging_federation import validate_federation_eviden
 from groundtruth.automation.staging_fixture import build_context, generate, write_json
 from groundtruth.automation.staging_image import build_and_verify
 from groundtruth.automation.staging_logging import validate_logging_evidence
+from groundtruth.automation.staging_quota import validate_quota_evidence
 from groundtruth.automation.staging_resources import (
     application,
     federation_plan,
@@ -321,6 +322,7 @@ def main():
             "preflight",
             "federation-check",
             "logging-check",
+            "quota-check",
             "inspect",
             "storage-security",
             "initialize-table",
@@ -423,7 +425,12 @@ def main():
             },
         )
         return
-    if args.mode == "logging-check":
+    if args.mode == "quota-check":
+        require(args.evidence is not None, "Actual staging quota evidence required")
+        result = validate_quota_evidence(
+            m, json.loads(args.evidence.read_text(encoding="utf-8")).get("quota"), now=now
+        )
+    elif args.mode == "logging-check":
         require(args.evidence is not None, "Actual staging logging readback evidence required")
         result = validate_logging_evidence(m, json.loads(args.evidence.read_text()).get("logging"))
     elif args.mode == "federation-check":

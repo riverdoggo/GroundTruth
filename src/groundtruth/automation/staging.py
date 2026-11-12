@@ -14,6 +14,7 @@ from groundtruth.automation.deployment import DIGEST, SHA, cache_guard, fingerpr
 from groundtruth.automation.staging_federation import validate_federation_evidence
 from groundtruth.automation.staging_fixture import no_production
 from groundtruth.automation.staging_logging import validate_logging_evidence
+from groundtruth.automation.staging_quota import validate_quota_evidence
 
 SUBSCRIPTION = "c73c2fd1-9b7f-4221-a868-757128f2e416"
 STAGING_REGION = "northcentralus"
@@ -298,6 +299,7 @@ def validate_image_region(m: dict, labels: dict) -> None:
 def preflight(m: dict, evidence: dict, *, now: datetime) -> dict:
     validate(m, now=now)
     cores = evidence.get("quota_vcpu_available")
+    quota = validate_quota_evidence(m, evidence.get("quota"), now=now)
     require(
         all(
             m["approval"].get(k) is True
@@ -314,6 +316,7 @@ def preflight(m: dict, evidence: dict, *, now: datetime) -> dict:
         and cores >= 3,
         "Subscription/provider/quota preflight failed",
     )
+    require(cores == quota["available"], "Inconsistent quota summary")
     validate_federation_evidence(m, evidence.get("federation"))
     validate_logging_evidence(m, evidence.get("logging"))
     janitor = evidence.get("janitor", {})

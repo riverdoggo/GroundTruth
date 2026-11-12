@@ -10,6 +10,36 @@ All regional ARM resources derive `location` from the validated manifest. Bind `
 
 ## Source and offline verification
 
+### Consumption-core admission evidence (November 12 investigation)
+
+Stage A remains **BLOCKED** pending authoritative quota visibility; see [the investigation](../../docs/publication-safety/QUOTA_OBSERVABILITY_20261112.md). The failed run's empty result is unknown capacity, never zero or an inferred default. This preparation does not authorize another bootstrap.
+
+After separately approved creation, collect the new environment's own `GET https://management.azure.com<environment_id>/usages?api-version=2025-07-01`, retaining HTTP status, UTC observation timestamp, raw response and every continuation page. Version 2025-07-01 matches CLI 2.85.0; stable 2024-03-01 and 2026-07-01 were also tested read-only on production, not on staging. No production or regional value may be borrowed. Example evidence structure below contains **synthetic illustrative values only**:
+
+```json
+{
+  "quota": {
+    "environment_id": "<exact manifest environment_id>",
+    "region": "northcentralus",
+    "api_version": "2025-07-01",
+    "checked_at": "<actual UTC observation within this run>",
+    "pages": [{
+      "request_url": "https://management.azure.com<exact manifest environment_id>/usages?api-version=2025-07-01",
+      "http_status": 200,
+      "response": {"value": [{
+        "name": {"value": "ManagedEnvironmentConsumptionCores"},
+        "limit": 3.75,
+        "currentValue": 0.75
+      }]}
+    }]
+  }
+}
+```
+
+Use `quota-check --manifest <run.json> --evidence <actual-evidence.json> --output <quota-receipt.json>` for offline validation. This command cannot collect evidence, create resources, grant approval or bypass preflight. The manifest must still be valid/unexpired. Full preflight also requires `quota_environment_id` to match and `quota_vcpu_available` to equal the validated `limit-currentValue`, at least three cores. Raw evidence is mandatory; the numeric summary alone fails. All pages must chain through exact same-environment ARM URLs with the same API version, without omitted pages, cycles or duplicate Consumption records. Empty/malformed/conflicting/foreign or stale evidence fails closed. An absent `unit` is accepted because actual Azure readbacks omit it; if present it must be `Count`.
+
+Capture this admission evidence before workloads. It remains bound to that run's two-hour lifetime for subsequent rollout checks; it neither guarantees physical allocation nor replaces resource limits/drift checks. Never invent a successful HTTP status from a CLI exit code. If no scoped record can be obtained, stop, clean up and report BLOCKED. Portal's supported Quota page may help diagnose, but its backend independence has not been established.
+
 - `src/groundtruth/automation/staging.py`: exact subscription/run/resource identities, two-hour expiry/four-hour cleanup deadline, reviewed guard hashes, fixed SKU/compute limits, current-price/permission/janitor evidence validation, atomic durable receipts and scoped cleanup.
 - `staging_fixture.py`: deterministic 24-listing dataset in two synthetic neighborhoods with fictional addresses and `.invalid` contacts/URLs, known 6% gross yield, known search results, empty submissions, valid hashed release/QA manifests and deterministic comparables. It never reads corpus data.
 - `staging_image.py`: immutable Git-blob allowlist for the build context, fixture/context checksum verification, deterministic release tar, local Docker build, OCI source/data/bundle labels, read-only/network-free inspection of every copied data artifact, and separate baseline/candidate image identities with identical synthetic filesystem layers. It never pushes an image. A config digest is explicitly distinguished from a registry manifest digest.
