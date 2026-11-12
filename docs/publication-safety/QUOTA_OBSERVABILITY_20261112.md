@@ -47,6 +47,8 @@ This is admission evidence captured **before any staging workloads**, valid only
 
 Local validation: **286 passed**, one warning, across staging/quota/logging, deployment safety/interfaces, Table identity, API security and dependency-security contracts. All-source Ruff lint/format, active and inactive staging actionlint, `uv lock --check`, and `uv pip check` passed. These are local contracts, not live Azure capacity or deployment results.
 
+CI run `43203029360` exposed a separate GitHub audit-job authorization error: gitleaks received HTTP 403 listing PR commits, before scanning. Its dependency audit passed; the local staged and complete branch-history scans found no leaks. The PR's CI audit job now explicitly requests only `contents:read` and `pull-requests:read`, with automatic PR comments disabled. This follows [GitHub's endpoint permission requirement](https://docs.github.com/en/rest/pulls/pulls#list-commits-on-a-pull-request); no Azure identity, production workflow, default-branch file or deployment gate was changed. Final-head CI must pass independently; this first failure is not counted as a successful scan.
+
 Raw local receipts: `.tmp/quota-observability-20261112/` (`before.json`, provider versions, four explicitly diagnostic usage responses, environment-type projection and `diagnostic-summary.json`). Original run receipts remain `.tmp/stage-a-ncus-execution-20261112-2/`, including the empty result, Succeeded readback, logging, cleanup and preservation receipts. No tokens or raw app secrets were collected in this report.
 
 Final validation results, preservation comparisons and the exact final commit are recorded with the PR and final response; no historical Stage A failure is reclassified as passed.
