@@ -1,6 +1,6 @@
 {
-  "snapshot_head": "76378be87c3cb6d141a236402d11db2cb8557213",
-  "remote_master": "82e5fa689ec93b3b67db052b5f2792a84b477843",
+  "snapshot_head": "fc3986c0cc541e9a91eaf1263a59e07103705799",
+  "remote_master": "eeeb51a592a463086139512bc4c022cb94e7b1a8",
   "production_source": "889184ff8a24ac0dacd87433cc71a5405bd23b7b",
   "safety_start": "92b05c887ec084fff8af718784bcfbe3e423a0a4",
   "merge_base": "0b6f5ce3bc26a1b0313ae7f726e235b64c8f2d52",
@@ -45,6 +45,11 @@
       "sha": "1e7c807977314f785c58f1de4dab24d32f7cd73b",
       "title": "Evaluate six research sources with provisional quality weights",
       "predates_remediation": true
+    },
+    {
+      "sha": "217ef0d00dd06af195f92bb3fc6385e0ae39e7f7",
+      "title": "Refresh complete inventory for staging federation correction",
+      "predates_remediation": false
     },
     {
       "sha": "24f9036dc88f25a4566512f2786c25ce8aaf0e21",
@@ -250,6 +255,11 @@
       "sha": "f96097bbd19053d2fcca7032e30ef9f5f31ff6fe",
       "title": "Added iubenda cookie consent and Google Analytics tags",
       "predates_remediation": true
+    },
+    {
+      "sha": "fc3986c0cc541e9a91eaf1263a59e07103705799",
+      "title": "Record live janitor success, environment validation blocker and complete cleanup",
+      "predates_remediation": false
     },
     {
       "sha": "fc7d67cac4bee4363806673444dcc5568f7b1518",
@@ -1075,6 +1085,7 @@
       "category": "documentation",
       "originating_commits": [
         "11d80b3434da67527ec6371ab1617788764ff442",
+        "217ef0d00dd06af195f92bb3fc6385e0ae39e7f7",
         "4c356a7042913f2a6421e60cb145fe1f400e2fbd",
         "5190019c2c03ee68e7c278490c063ec4d6c07e21",
         "8f6887f64bb3dd88f039cc07e3bcb5ada12eb919",
@@ -1092,7 +1103,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "5cd7c8afe77d8ce9cc0ccad4cc4a33ddd4676454e6729aaf1d14f5e3fbbd908f"
+        "head": "22d87ff21c750f49e6f5b7624f511521676d2c16a1118dc130da9d6f0cf40467"
       }
     },
     {
@@ -1208,7 +1219,8 @@
       "originating_commits": [
         "03afab1aafc01726d6686289f34b5f8c8ebb4c82",
         "76378be87c3cb6d141a236402d11db2cb8557213",
-        "7c025d5525ec7feb203834cf765274b8267618a6"
+        "7c025d5525ec7feb203834cf765274b8267618a6",
+        "fc3986c0cc541e9a91eaf1263a59e07103705799"
       ],
       "predates_remediation": false,
       "inclusion_reason": "Review provenance, operating boundaries, historical evidence or release instructions.",
@@ -1221,7 +1233,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "ec7233a4421c0272fa2e0619ce467a6f4ad87383abaf32fccb2e7cef07b5dc3c"
+        "head": "fe1002da03f66bdc4c9978dc40cd907087155dbc45732caa3ff00bc7276b93a3"
       }
     },
     {
