@@ -1,3 +1,58 @@
+# Stage A corrected-source retry — November 12, 2026
+
+**FAIL: Azure rejected the single environment request at logging-configuration validation. Complete owned cleanup verified. Corrected OIDC authentication and independent janitor verification passed live. No template change or allocation retry occurred.**
+
+Approved source: `217ef0d00dd06af195f92bb3fc6385e0ae39e7f7`. Isolated run: `20261112-df355a39`. First-resource timestamp `2026-11-12T09:14:59.058389+00:00`; expiry `2026-11-12T11:14:59.058389+00:00`; incident deadline `2026-11-12T13:14:59.058389+00:00`. Azure cleanup was verified at `2026-11-12T09:24:55.720123+00:00` and GitHub cleanup at `2026-11-12T09:23:55.217155+00:00`, within the original time limits.
+
+## Actual results
+
+| Gate / test | Actual result |
+| --- | --- |
+| Reviewed source / exact CI / permissions / production / regional policy | PASS, live read-only checks |
+| Fresh North Central US quota / pricing | Environment slot available; ~$0.85 two-hour / ~$1.481 four-hour estimate; $3 ceiling unchanged |
+| Exact reviewed janitor installation | PASS; only the new temporary staging workflow file added |
+| Three staging identities and exact-group janitor RBAC | PASS, actual Azure creation and authorization readback; no production access |
+| All three immutable federation readbacks | PASS, actual issuer/audience/subject/identity validation using corrected code |
+| Corrected Azure OIDC login and independent janitor check | **PASS**, [run 43190183871](https://github.com/LorandPervizaj/GroundTruth/actions/runs/43190183871); real `azure/login@v2` success plus `scope_verified_no_mutation` cleanup receipt, exact manifest and tooling source verified |
+| New Consumption environment allocation | **FAIL**, single Azure ARM PUT rejected as Bad Request |
+| Core quota, revisions, Table denial, promotion, 70/30 rollback, failure/drift/interruption tests | **NOT EXECUTED** because the required environment did not exist |
+| Independent expiry deletion / full environment-and-workload deletion tests | **NOT EXECUTED**; owner-fallback removal of actual bootstrap is separately verified |
+| All owned temporary resource/access/configuration cleanup | **PASS**, direct absence responses plus independent list/readback checks |
+
+## Specific new blocker
+
+The reviewed `staging_resources.infrastructure()` renders:
+
+```json
+"appLogsConfiguration": {"destination": "none"}
+```
+
+The single `PUT` to the new `Microsoft.App/managedEnvironments` resource using API `2024-03-01` was rejected by Azure with `InvalidRequestParameterWithDetails`:
+
+> AppLogsConfiguration.Destination is invalid.  App Logs destination 'none' not supported. Supported values: 'log-analytics', 'azure-monitor' or none
+
+The raw request and Azure CLI response are retained. A direct GET **before group deletion** returned HTTP **404 ResourceNotFound** for the environment, confirming that it was not allocated. No registry, storage account or app was created. No automatic fallback to Log Analytics/Azure Monitor, logging configuration edit, new API version, new SKU, resize, alternative region or second PUT was attempted.
+
+The failure is now isolated to staging ARM disabled-logging serialization. The corrected immutable-subject configuration was exercised successfully by a real Azure login; the earlier AADSTS700213 blocker did not recur. Application revision creation, traffic promotion and rollback have still not been exercised in Azure.
+
+## Cleanup and unchanged production
+
+The staging workflow was disabled before teardown. The approved owner fallback verified the exact group ID and complete ownership/expiry tags, removed only the recorded staging role assignment and custom role, and deleted the owned bootstrap group. GET readbacks return HTTP 404 for the group, role/assignment, all three identities, all three federation records and the rejected environment. Subscription list checks found no staging group, run identity, role/assignment or provider-managed group survivors.
+
+All eight temporary `METRIK_STAGING_*` variables were deleted; no new GitHub secrets were created. The temporary janitor workflow file was removed. Its successful live run and evidence remain as history. `master`'s file tree is restored to `be008863f74784eb9d4da645d2b8a01679b2aae4`. Its history records only the authorized installation `3cc85d4a677a2257a0c43f84378b844ea1646307` and removal `eeeb51a592a463086139512bc4c022cb94e7b1a8` commits; its HEAD is not claimed to have stayed at the pre-run SHA. All production workflow files and gate values remain unchanged; PR #20 remains draft and unmerged.
+
+Production before/after fingerprint: `c09762c637dae8b10f58ab6737cb3255243eb4c22edc6964c1e4554757b1b08b`. Revision `ca-metrik-api--phase5-c-889184ff8a24` remains at 100% with the same pinned image. GitHub immutable OIDC settings, production identities/federation, listing data and application configuration were not changed. All **2,249** original checkout file hashes and its dirty status are preserved.
+
+## Costs and next executable step
+
+Only the free resource-group, identity and RBAC/federation bootstrap existed. The environment request was rejected before allocation and no paid workloads were created. **Expected incremental Azure resource cost: $0.** The exact-group ActualCost query returned HTTP 200 with 0 rows; **measured charges are unavailable**, not asserted to be a measured zero. The query response is retained.
+
+The next correction is narrowly defined: render disabled logging in the staging ARM request using a form accepted by the current Azure API, without enabling a paid logging sink. Review/test that serialization change and obtain approval of its exact new source before another allocation attempt. This report does not authorize a retry or a preparation redesign; the current attempt is stopped. The existing $3/time/isolation limits remain unchanged.
+
+Actual sanitized receipts: integration checkout `.tmp/stage-a-ncus-execution-20261112/`, including `stage-a-receipt.json`, `janitor-live-receipt.json`, downloaded `janitor-artifact/`, actual federation/RBAC readbacks, `environment-request.json`, `environment-create-response.json`, `rejected-environment-readback.json`, `owner-fallback-cleanup-http.json`, `azure-cleanup-receipt.json`, `github-cleanup-receipt.json`, production snapshots, `final-preservation.json` and `cost-query.json`.
+
+---
+
 # Staging federation correction preparation — November 10, 2026
 
 The staging-only generator now uses the immutable owner/repository prefix established by the failed run below. A fail-closed configuration validator checks repository IDs/settings and all three exact issuer/audience/subject/identity readbacks; preflight requires that evidence. Tests cover each default-branch, integration-branch and protected-environment credential independently, including legacy names, wrong IDs, case/issuer/audience/context mismatches, wildcard trust and incomplete/duplicate credential sets. See `deploy/staging/README.md` for the evidence contract and separate retry prerequisites.
