@@ -1,6 +1,6 @@
 {
-  "snapshot_head": "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
-  "remote_master": "eeeb51a592a463086139512bc4c022cb94e7b1a8",
+  "snapshot_head": "1bb27e09553d89904edc2ac8e1c6ebcb6e42e90d",
+  "remote_master": "c508405957b3eefd7b13d375cb5662b423c378a6",
   "production_source": "889184ff8a24ac0dacd87433cc71a5405bd23b7b",
   "safety_start": "92b05c887ec084fff8af718784bcfbe3e423a0a4",
   "merge_base": "0b6f5ce3bc26a1b0313ae7f726e235b64c8f2d52",
@@ -37,8 +37,18 @@
       "predates_remediation": true
     },
     {
+      "sha": "13f5e6efaba370748d5758032ae2fbd58d983348",
+      "title": "Refresh complete inventory for disabled-logging correction",
+      "predates_remediation": false
+    },
+    {
       "sha": "166fbe6243ff04029c2686ade1f806fe16e6ab2e",
       "title": "Pin supported browser runners and release performance server before uv cleanup",
+      "predates_remediation": false
+    },
+    {
+      "sha": "1bb27e09553d89904edc2ac8e1c6ebcb6e42e90d",
+      "title": "Record live environment acceptance, unavailable core quota and full cleanup",
       "predates_remediation": false
     },
     {
@@ -1096,6 +1106,7 @@
       "category": "documentation",
       "originating_commits": [
         "11d80b3434da67527ec6371ab1617788764ff442",
+        "13f5e6efaba370748d5758032ae2fbd58d983348",
         "217ef0d00dd06af195f92bb3fc6385e0ae39e7f7",
         "4c356a7042913f2a6421e60cb145fe1f400e2fbd",
         "5190019c2c03ee68e7c278490c063ec4d6c07e21",
@@ -1115,7 +1126,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "168cecded4c349e8614edf210e48c963bc848f38d79d594143b020322b376482"
+        "head": "154097676acf21a3622fa57f4dd58e31217dc7be7bdf85e72fbf4b54a41051ad"
       }
     },
     {
@@ -1230,6 +1241,7 @@
       "category": "documentation",
       "originating_commits": [
         "03afab1aafc01726d6686289f34b5f8c8ebb4c82",
+        "1bb27e09553d89904edc2ac8e1c6ebcb6e42e90d",
         "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
         "76378be87c3cb6d141a236402d11db2cb8557213",
         "7c025d5525ec7feb203834cf765274b8267618a6",
@@ -1246,7 +1258,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "09a10ee7bea02d41aac6db268e30c2d32ffd241b89c8662f9db650f2eb197e8f"
+        "head": "4e88eb842caa431b58f537a380dea112c1868babf88e48f071e6a125799e0d11"
       }
     },
     {
