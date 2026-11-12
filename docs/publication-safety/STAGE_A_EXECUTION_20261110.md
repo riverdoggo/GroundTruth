@@ -1,3 +1,61 @@
+# Stage A omitted-logging attempt — November 12, 2026
+
+**FAIL overall at the three-available-Consumption-cores gate. The corrected ARM environment request was accepted, actual no-persistent-logging checks passed, and the new environment was subsequently deleted with full owned cleanup verified. No workloads or rollout tests were started.**
+
+Source `13f5e6efaba370748d5758032ae2fbd58d983348`. New run `20261112-9b0b2ae4`. First resource `2026-11-12T10:02:47.504607+00:00`, target expiry `2026-11-12T12:02:47.504607+00:00`, incident deadline `2026-11-12T14:02:47.504607+00:00`. Azure cleanup verified `2026-11-12T10:16:30.554777+00:00`; GitHub cleanup `2026-11-12T10:13:37.597287+00:00`, within the original time limits and $3 authorization.
+
+## Actual gate results
+
+| Gate / test | Actual outcome |
+| --- | --- |
+| Approved source/CI, production, policies, quota slot and current prices | PASS |
+| Exact reviewed janitor installation, new identities and exact-group role | PASS |
+| Three actual immutable federation readbacks | PASS |
+| Independent live OIDC login and janitor scope/manifest check | **PASS**, [run 43197305370](https://github.com/LorandPervizaj/GroundTruth/actions/runs/43197305370) |
+| Single environment PUT with `appLogsConfiguration` omitted | **PASS**, Azure accepted; provisioning reached **Succeeded** in North Central US |
+| Actual logging readback | **PASS**: `destination=null`, `logAnalyticsConfiguration=null`; no instrumentation/export connection |
+| Actual diagnostics / full group inventory | **PASS**: diagnostics `[]`, four expected tracked resources (environment + three identities); no persistent sink/workspace/additional service; provider-reported infrastructure resource group is null |
+| Required >=3 available Consumption cores | **FAIL — unverifiable**: own-environment usage command succeeded but returned an empty quota list |
+| Revision, Table authorization/denial, zero-traffic, promotion, rollback, failure/drift/interruption tests | **NOT EXECUTED** |
+| Independent expiry deletion and complete workload deletion tests | **NOT EXECUTED** |
+| Owner fallback deletion of the actual environment/bootstrap | **PASS**, direct absence responses and independent list checks |
+
+## Specific new blocker: unavailable core-quota evidence
+
+The command targeted the exact newly created environment:
+
+```text
+az containerapp env list-usages --resource-group rg-metrik-stage-20261112-9b0b2ae4 --name cae-20261112-9b0b2ae4 --subscription c73c2fd1-9b7f-4221-a868-757128f2e416 -o json
+```
+
+It exited successfully (0) at the timestamp in `environment-cores-readback.json`, with:
+
+```json
+{"value": []}
+```
+
+There was no Consumption-core record containing a limit and current usage. The required three available cores therefore could not be established. **This is not evidence of a zero limit or exhausted quota.** The cause of the empty response (API visibility/support/timing) is not established by this attempt. No production quota/default, regional environment-count quota or unrelated core meter was substituted. No workload was created to probe capacity, quota increase requested, alternate environment created, API write retried or resource configuration changed. The attempt stopped at that gate.
+
+The logging correction is now proven against the live provider: the request omitted the optional property, Azure accepted it, and actual readback normalized it to null/no persistent destination. The former literal-string rejection did not recur. Static schema validity was not used as proof of acceptance; actual ARM results, Succeeded readback, diagnostics and complete inventory are retained separately.
+
+## Complete cleanup and production comparison
+
+The unexpired run was cleaned immediately through the authorized owner fallback. Its exact group ID and complete ownership/expiry tags were checked before deletion. Only the recorded new janitor role assignment/custom role were removed, followed by the owned group and environment. GET readbacks are **HTTP 404** for the actual environment, group, role/assignment, all three identities and all three federation records. Independent subscription lists show no staging or managed-group, identity or access-grant survivors.
+
+All eight temporary staging variables and the janitor workflow file were removed; no GitHub secrets were created. Historical janitor workflow state is `deleted` and the successful live run/evidence remain available. The master's file tree is restored to `be008863f74784eb9d4da645d2b8a01679b2aae4`. History retains only the authorized installation `9c3f0f6fde68926d638f2c088f1a8372a4c82d37` and removal `c508405957b3eefd7b13d375cb5662b423c378a6` changes; master HEAD is not claimed unchanged. Production workflow files/gates were never edited or enabled. PR #20 remains draft and unmerged.
+
+Production fingerprint before/after: `c09762c637dae8b10f58ab6737cb3255243eb4c22edc6964c1e4554757b1b08b`. Exact serving image, original 100% traffic and application configuration match. Serving data-identity/backend/source fields are included in that matched stable fingerprint; current explicit readback is retained in `production-after.json`. No listing/store writes or production B/C action occurred. OIDC settings and production identities/trust remain unchanged. All **2,249** original checkout files and dirty status are preserved.
+
+## Costs and remaining work
+
+The allocated environment was idle, one Consumption profile, without apps, a logging destination or a managed infrastructure group. No registry, storage or application workload was allocated. **Expected incremental resource cost is $0 under the reviewed pricing; measured charges remain unavailable.** The exact-group ActualCost query returned HTTP 200 with 0 rows. Empty/delayed billing is not a measured invoice zero. Deletion evidence is independent of billing.
+
+Next blocker to resolve: identify a supported, authoritative means of confirming available Consumption cores for the selected environment type before workloads. This report does not establish why the usage list was empty or authorize another resource attempt, probe workload, quota increase, changed environment type or weakened gate. All original test/cleanup/budget restrictions remain in force. The current attempt is stopped; outstanding real tests are incomplete, not passed.
+
+Actual receipts in the integration checkout `.tmp/stage-a-ncus-execution-20261112-2/`: `stage-a-receipt.json`, `janitor-live-receipt.json` and artifact, federation/RBAC readbacks, `environment-request.json`, `environment-create-response.json`, `environment-readback.json`, `environment-allocation-receipt.json`, `environment-diagnostics-readback.json`, `environment-resources-readback.json`, `logging-evidence.json`, `logging-live-receipt.json`, `environment-cores-readback.json`, `core-capacity-receipt.json`, owner-fallback HTTP log, Azure/GitHub cleanup receipts, production snapshots, `final-preservation.json` and `cost-query.json`.
+
+---
+
 # Disabled-logging correction preparation — November 12, 2026
 
 The staging ARM generator now omits optional `appLogsConfiguration` entirely. Guards reject the previously rejected literal string, null/empty substitutions, persistent logging sinks and additional bootstrap services. A read-only logging/inventory checker and preflight gate require actual successful environment properties, complete resource inventory and empty diagnostic-settings readback before workloads. Regression cases retain the exact failed request/response below. The immutable OIDC and independent janitor implementations remain unchanged.
