@@ -1,10 +1,10 @@
 {
-  "snapshot_head": "fc3986c0cc541e9a91eaf1263a59e07103705799",
+  "snapshot_head": "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
   "remote_master": "eeeb51a592a463086139512bc4c022cb94e7b1a8",
   "production_source": "889184ff8a24ac0dacd87433cc71a5405bd23b7b",
   "safety_start": "92b05c887ec084fff8af718784bcfbe3e423a0a4",
   "merge_base": "0b6f5ce3bc26a1b0313ae7f726e235b64c8f2d52",
-  "file_count": 436,
+  "file_count": 439,
   "commits": [
     {
       "sha": "0327f96496416b3dd69801019fa6c10c87c9aad3",
@@ -127,6 +127,11 @@
       "predates_remediation": true
     },
     {
+      "sha": "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
+      "title": "Omit staging ARM logging configuration and gate workloads on actual readback",
+      "predates_remediation": false
+    },
+    {
       "sha": "76378be87c3cb6d141a236402d11db2cb8557213",
       "title": "Pin staging federation to exact immutable GitHub OIDC subjects",
       "predates_remediation": false
@@ -225,6 +230,11 @@
       "sha": "d79924f236ffb0161720aeae9e507e48dcff59ec",
       "title": "Combine Phase 5 release with verified durable Table submissions",
       "predates_remediation": true
+    },
+    {
+      "sha": "da7f92ce187fea09080656321212b69f49ffd809",
+      "title": "Refresh provenance after November 12 controlled staging attempt",
+      "predates_remediation": false
     },
     {
       "sha": "de07127bb222bf977cd63e413cd14e4845322c84",
@@ -610,6 +620,7 @@
       "path": "deploy/staging/README.md",
       "category": "publication_deployment_safety",
       "originating_commits": [
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
         "76378be87c3cb6d141a236402d11db2cb8557213",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
@@ -625,7 +636,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "af6f6eba6c846fffdfc32f578ae4f405ffbc47b73250722d5a5238d250d042cf"
+        "head": "de86da341f96f03767aa33c4c2f7239f1cb39a403673a4c128efe5932b7ae5ec"
       }
     },
     {
@@ -1090,6 +1101,7 @@
         "5190019c2c03ee68e7c278490c063ec4d6c07e21",
         "8f6887f64bb3dd88f039cc07e3bcb5ada12eb919",
         "ab1e47c8a16c589ad6149684d8eb27fd91c2804e",
+        "da7f92ce187fea09080656321212b69f49ffd809",
         "ef939fbcaa31057f07c1825164960078c662fe03"
       ],
       "predates_remediation": false,
@@ -1103,7 +1115,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "22d87ff21c750f49e6f5b7624f511521676d2c16a1118dc130da9d6f0cf40467"
+        "head": "168cecded4c349e8614edf210e48c963bc848f38d79d594143b020322b376482"
       }
     },
     {
@@ -1218,6 +1230,7 @@
       "category": "documentation",
       "originating_commits": [
         "03afab1aafc01726d6686289f34b5f8c8ebb4c82",
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
         "76378be87c3cb6d141a236402d11db2cb8557213",
         "7c025d5525ec7feb203834cf765274b8267618a6",
         "fc3986c0cc541e9a91eaf1263a59e07103705799"
@@ -1233,13 +1246,14 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "fe1002da03f66bdc4c9978dc40cd907087155dbc45732caa3ff00bc7276b93a3"
+        "head": "09a10ee7bea02d41aac6db268e30c2d32ffd241b89c8662f9db650f2eb197e8f"
       }
     },
     {
       "path": "docs/publication-safety/STAGING_APPROVAL_PLAN.md",
       "category": "documentation",
       "originating_commits": [
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
         "76378be87c3cb6d141a236402d11db2cb8557213",
         "8b8f3e9da56620f1a841aa3bc8a3ca38491ce10d",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
@@ -1257,7 +1271,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "a68c6f53d2c9a95746af535747255f7a8cd8b63790982575b5c51f096bce1a9c"
+        "head": "8ff7a0da185de500f40691db29bd2dc1fe9dc939a2c18e6e57417cdbda785eed"
       }
     },
     {
@@ -7031,6 +7045,7 @@
       "category": "publication_deployment_safety",
       "originating_commits": [
         "351c70e2802f47910490278c669c1ee130668e46",
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
         "76378be87c3cb6d141a236402d11db2cb8557213",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
@@ -7046,7 +7061,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "6d6c6fb59d908a17ddff271e9bde387dc397e94a0ec9a5dbb7c814d37091110f"
+        "head": "947a51a0c8f29726cf52ac336f9173034542643554d1d724f7cd354e9971ae15"
       }
     },
     {
@@ -7712,6 +7727,7 @@
       "path": "src/groundtruth/automation/staging.py",
       "category": "publication_deployment_safety",
       "originating_commits": [
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
         "76378be87c3cb6d141a236402d11db2cb8557213",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
@@ -7727,7 +7743,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "b9a1b261e955a79bf4b0013c885a0a1b4ee5ac114d55f08f6e3aeddbea21224f"
+        "head": "fff5b938792eac66bc0c51649887bcd8cc667e9afb7bc5c55b760430897a87a4"
       }
     },
     {
@@ -7794,9 +7810,30 @@
       }
     },
     {
+      "path": "src/groundtruth/automation/staging_logging.py",
+      "category": "publication_deployment_safety",
+      "originating_commits": [
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f"
+      ],
+      "predates_remediation": false,
+      "inclusion_reason": "Explicit approval, immutable provenance, scoped deployment/staging and verified recovery.",
+      "runtime_changes_vs_master": true,
+      "runtime_differs_from_production": true,
+      "public_release_contents_change_vs_production": false,
+      "required_for_publication_patch": true,
+      "required_to_preserve_historical_integration": false,
+      "verification": "Full final-tree regression/CI plus origin review; see COMPLETION_20261106.md",
+      "sha256": {
+        "master": null,
+        "production": null,
+        "head": "f634d5e355908e3b9fb8bfab1b975f0ae5f81a58d1ae3c9c03552a21656d35c4"
+      }
+    },
+    {
       "path": "src/groundtruth/automation/staging_resources.py",
       "category": "publication_deployment_safety",
       "originating_commits": [
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
         "76378be87c3cb6d141a236402d11db2cb8557213",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
       ],
@@ -7811,7 +7848,7 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "254148ede16008c156570239ce9aaeefe79516ab3dbd2ed49b39385c6a8d00ea"
+        "head": "70257ec4f2f2ab95103dda5bf244fb3470f9944861f3f38e8f4eec7500a84e7c"
       }
     },
     {
@@ -8675,6 +8712,26 @@
       }
     },
     {
+      "path": "tests/fixtures/staging_logging_rejection_20261112.json",
+      "category": "tests_fixtures",
+      "originating_commits": [
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f"
+      ],
+      "predates_remediation": false,
+      "inclusion_reason": "Regression/fixture evidence, including historical release verification tools; not deployment entrypoints.",
+      "runtime_changes_vs_master": false,
+      "runtime_differs_from_production": false,
+      "public_release_contents_change_vs_production": false,
+      "required_for_publication_patch": false,
+      "required_to_preserve_historical_integration": false,
+      "verification": "Full final-tree regression/CI plus origin review; see COMPLETION_20261106.md",
+      "sha256": {
+        "master": null,
+        "production": null,
+        "head": "244cd4463da19618fd4748283a35c457ba0f82f2c7add4e90850b10aa0f44417"
+      }
+    },
+    {
       "path": "tests/fixtures/staging_oidc_20261110.json",
       "category": "tests_fixtures",
       "originating_commits": [
@@ -9298,6 +9355,7 @@
       "originating_commits": [
         "351c70e2802f47910490278c669c1ee130668e46",
         "49eee1adccf61fb0972210bbea447139200c055a",
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f",
         "76378be87c3cb6d141a236402d11db2cb8557213",
         "be233bda4e98cc9cca1deeb1278f01c4f146d626",
         "e68ae27f2ed75dbe1393fa49c2c1cffefd945c3d"
@@ -9313,7 +9371,27 @@
       "sha256": {
         "master": null,
         "production": null,
-        "head": "306cf2a5943da380019179dc640e1cfa3a4244b5cb54b652ec1897c95d0b3af6"
+        "head": "b91299f43c8e744e5d9338d8c55f3da72ad9a4a87d18f379b251a4bcc37504c6"
+      }
+    },
+    {
+      "path": "tests/test_staging_logging.py",
+      "category": "tests_fixtures",
+      "originating_commits": [
+        "6d8cdb47c847f84e8bf50d393805c36d3f77010f"
+      ],
+      "predates_remediation": false,
+      "inclusion_reason": "Regression/fixture evidence, including historical release verification tools; not deployment entrypoints.",
+      "runtime_changes_vs_master": false,
+      "runtime_differs_from_production": false,
+      "public_release_contents_change_vs_production": false,
+      "required_for_publication_patch": false,
+      "required_to_preserve_historical_integration": false,
+      "verification": "Full final-tree regression/CI plus origin review; see COMPLETION_20261106.md",
+      "sha256": {
+        "master": null,
+        "production": null,
+        "head": "31ca97206452959d2ecdea4e6ea2679cd78315e5b60918cea040f170b2323e16"
       }
     },
     {
