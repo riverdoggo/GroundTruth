@@ -1,0 +1,30 @@
+{
+  "provenance": "Exact failed Stage A environment request, run 20261112-df355a39; HTTP 400; no resource allocated",
+  "api_version": "2024-03-01",
+  "request": {
+    "location": "northcentralus",
+    "tags": {
+      "purpose": "metrik-stage-a",
+      "runId": "20261112-df355a39",
+      "owner": "LorandPervizaj",
+      "expiresAt": "2026-11-12T11:14:59.058389+00:00"
+    },
+    "properties": {
+      "appLogsConfiguration": {
+        "destination": "none"
+      },
+      "workloadProfiles": [
+        {
+          "name": "Consumption",
+          "workloadProfileType": "Consumption"
+        }
+      ]
+    }
+  },
+  "provider_error": {
+    "error": {
+      "code": "InvalidRequestParameterWithDetails",
+      "message": "AppLogsConfiguration.Destination is invalid.  App Logs destination 'none' not supported. Supported values: 'log-analytics', 'azure-monitor' or none"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "provenance": {
+    "failed_live_run": 42790665637,
+    "observed_context": "janitor default branch only; other required contexts are offline expectations",
+    "repository_settings_endpoint": "repos/LorandPervizaj/GroundTruth/actions/oidc/customization/sub"
+  },
+  "repository": {
+    "full_name": "LorandPervizaj/GroundTruth",
+    "id": 1262832125,
+    "owner": {"login": "LorandPervizaj", "id": 190463140}
+  },
+  "oidc_settings": {
+    "use_default": true,
+    "use_immutable_subject": true,
+    "sub_claim_prefix": "repo:LorandPervizaj@190463140/GroundTruth@1262832125"
+  },
+  "observed_master_token": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "audiences": ["api://AzureADTokenExchange"],
+    "subject": "repo:LorandPervizaj@190463140/GroundTruth@1262832125:ref:refs/heads/master"
+  },
+  "required_subjects": {
+    "janitor_default_branch": "repo:LorandPervizaj@190463140/GroundTruth@1262832125:ref:refs/heads/master",
+    "janitor_integration_branch": "repo:LorandPervizaj@190463140/GroundTruth@1262832125:ref:refs/heads/codex/publication-integration-20261104",
+    "deploy_environment": "repo:LorandPervizaj@190463140/GroundTruth@1262832125:environment:azure-staging"
+  }
+}
