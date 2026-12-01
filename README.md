@@ -7,16 +7,32 @@ Residential real-estate **market intelligence** for Prishtina: neighborhood
 medians, inventory, rent yield, and valuation ranges, each published with its
 sample size and confidence. Aggregated statistics, not a listing board.
 
-### Live site: **[Metrik on Azure](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io)**
+### Live site: **[Metrik on GitHub Pages](https://lorandpervizaj.github.io/metrik-public/)**
 
-`https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io`
+Public, no login. The site opens in Albanian; use the **Shqip / English**
+toggle to switch languages. The deployed website and approved public artifacts
+are published in [metrik-public](https://github.com/LorandPervizaj/metrik-public).
 
-Public, no login. The site opens in Albanian; use the **Shqip / English** toggle
-in the top-right corner to switch languages. The current release is
-`2026-W40-3578e069fab9`, with data through 4 October 2026: 11,888 active
-listings after removing 4,390 cross-portal duplicates from 16,278 raw listings.
-These figures change with each weekly release; `/api/meta` always shows the
-live values.
+## Service and data status — 1 December 2026
+
+- **GitHub Pages is online:** [open Metrik](https://lorandpervizaj.github.io/metrik-public/).
+  The static website works independently of Azure.
+- **Azure is offline due to technical difficulties.** The
+  [previous Azure deployment](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/)
+  is currently unavailable.
+- **Listing updates and data refreshes are paused due to technical
+  difficulties.** Listings have not been updated; the website continues to
+  display the last verified published snapshot.
+- **Published data is through 18 October 2026:** 11,747 active listings after
+  cross-portal deduplication, from 15,652 raw listings. Publishing the website
+  on GitHub Pages did not refresh this dataset. Treat the figures as a
+  historical snapshot, not live availability or current market conditions.
+
+Release: `2026-W43-saved-oct18-104743-24f9036dc88f-deps`.
+The published [data metadata](https://lorandpervizaj.github.io/metrik-public/data/meta.json)
+records the dataset version, release ID, and data-through date. New listing data
+will be published after the technical issues are resolved and a new release
+passes verification.
 
 ![Metrik home page](docs/images/home.jpg)
 
@@ -26,17 +42,20 @@ All figures are **asking prices** from public portal listings, not confirmed
 transaction prices. Every number is shown with its sample size and a confidence
 level, and thin samples are flagged instead of hidden.
 
+The screenshots below show the original interface. Backend-dependent features
+shown in them may be unavailable in the current static release.
+
 | Page | URL | What it shows |
 | --- | --- | --- |
-| Home | [`/`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/) | Search box for any neighborhood, district, or residential complex; popular-market chips; a "find areas by budget" shortcut; a five-step "How it works" guide |
-| Market page | [`/market/neighborhood/ulpiana`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/market/neighborhood/ulpiana) | One area's sale €/m², median sale price, median rent, and active listings; comparison with the city average; sub-markets; breakdowns by property type, bedrooms, and size; price distribution; recent listings |
-| Statistics | [`/statistics`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/statistics) | Citywide annual report (active listings, rent share, median €/m², median rent), executive summary, and a downloadable PDF report |
-| Compare | [`/compare`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/compare) | Two or three neighborhoods side by side: prices, inventory, and sample confidence |
-| Rent yield | [`/rent-yield`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/rent-yield) | Gross annual yield ranking by neighborhood, with the median rent, median sale price, and sample counts behind each figure |
-| Value my property | [`/valuate`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/valuate) | Rent or sale estimate for a given area, size, and bedroom count, with a confidence range and the comparable listings it used (marked experimental) |
-| Find a neighborhood | [`/find`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/find) | Budget, size, and bedroom filters that recommend neighborhoods and show how many listings fit |
-| About, methodology | [`/about`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/about), [`/methodology`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/methodology) | Data sources, cleaning and deduplication, metric definitions, and limitations |
-| Contact / report | [`/contact`](https://ca-metrik-api.livelydune-1ec3eb9a.eastus2.azurecontainerapps.io/contact) | Contact form, data-error reports, and listing submissions; these are forwarded to the owner's Telegram chat |
+| Home | [`/`](https://lorandpervizaj.github.io/metrik-public/) | Search box for any neighborhood, district, or residential complex; popular-market chips; a "find areas by budget" shortcut; a five-step "How it works" guide |
+| Market page | [`/market/neighborhood/ulpiana`](https://lorandpervizaj.github.io/metrik-public/market/neighborhood/ulpiana) | One area's sale €/m², median sale price, median rent, and active listings; comparison with the city average; sub-markets; breakdowns by property type, bedrooms, and size; price distribution; recent listings |
+| Statistics | [`/statistics`](https://lorandpervizaj.github.io/metrik-public/statistics) | Citywide annual report (active listings, rent share, median €/m², median rent), executive summary, and a downloadable PDF report |
+| Compare | [`/compare`](https://lorandpervizaj.github.io/metrik-public/compare) | Two or three neighborhoods side by side: prices, inventory, and sample confidence |
+| Rent yield | [`/rent-yield`](https://lorandpervizaj.github.io/metrik-public/rent-yield) | Gross annual yield ranking by neighborhood, with the median rent, median sale price, and sample counts behind each figure |
+| Value my property | [`/valuate`](https://lorandpervizaj.github.io/metrik-public/valuate) | Experimental rent/sale estimates from the original model, with confidence ranges; the static release supports integer areas of 20–200 m² and up to five bedrooms, and withholds individual comparable listings |
+| Find a neighborhood | [`/find`](https://lorandpervizaj.github.io/metrik-public/find) | Unavailable in the static release; exact budget-based discovery has not been migrated |
+| About, methodology | [`/about`](https://lorandpervizaj.github.io/metrik-public/about), [`/methodology`](https://lorandpervizaj.github.io/metrik-public/methodology) | Data sources, cleaning and deduplication, metric definitions, and limitations |
+| Contact / report | [`/contact`](https://lorandpervizaj.github.io/metrik-public/contact) | Contact/report page; server-delivered forms and listing submissions are unavailable in the static release and are not forwarded |
 
 ### Market page
 
@@ -57,26 +76,40 @@ rent-yield ranking.
 
 ### Explore: value a property or find a neighborhood
 
-The Explore section estimates fair rent or price from comparable listings and
-recommends neighborhoods that match a budget.
+The Explore section provides experimental rent/sale estimates within the static
+release's supported input range. Budget-based neighborhood discovery is not yet
+available in the static release.
 
 ![Value my property](docs/images/valuate.jpg)
 
 ![Find a neighborhood](docs/images/find.jpg)
 
-The JSON API that backs these pages lives under `/api/` (for example
-`/api/meta`, `/api/search?q=ulpiana`, `/api/lookup/neighborhood/ulpiana`,
-`/api/rent-yield`). Interactive API docs are disabled in production.
+The retained FastAPI implementation defines endpoints under `/api/`. The current
+GitHub Pages website runs without FastAPI or a database: its browser code reads
+versioned public JSON under `/data/`, including
+[`data/meta.json`](https://lorandpervizaj.github.io/metrik-public/data/meta.json).
+
+### Static release limitations
+
+Budget discovery, matching-release historical charts, email alerts, server-side
+contact/feedback/correction/listing submissions, and product analytics are not
+available in the static release. Valuation supports the existing integer-area UI
+domain (20–200 m², unspecified bedrooms or 0–5, default tolerances); individual
+comparable rows are withheld. Search, market profiles, statistics/PDFs, comparison,
+rent yield, language preferences, and local browser watchlists are available.
 
 ## What this repository contains
 
 | Part | Role | Where it runs |
 | --- | --- | --- |
-| **GroundTruth** | Private research pipeline: collects public listings, parses, normalizes, deduplicates across sources, computes metrics, and gates each weekly release | Local Windows research host with a private PostgreSQL/PostGIS database |
-| **Metrik** | Public website and API (FastAPI + static HTML/JS) serving only verified release artifacts | Azure Container Apps |
+| **GroundTruth** | Research pipeline: collects listings, parses, normalizes, deduplicates, computes metrics, and verifies releases; published-data refreshes are currently paused | Local Windows research host with a private PostgreSQL/PostGIS database |
+| **Metrik** | Static public website serving verified published JSON, reports, charts, and precomputed valuation results | GitHub Pages via [metrik-public](https://github.com/LorandPervizaj/metrik-public) |
+| **Legacy Azure backend** | Retained FastAPI/deployment implementation; currently offline due to technical difficulties | Azure Container Apps / Azure Container Registry |
 
-Both live in one Python package (`src/groundtruth`). The production image
-installs only the `web` extra; crawler dependencies never ship to Azure.
+GroundTruth's source code and the retained FastAPI implementation live in
+`src/groundtruth`. This repository is public; the research database and private
+operational data are separate from the static publishing repository. The Pages
+runtime needs no running Python service or PostgreSQL database.
 
 This project is not affiliated with any real-estate portal, agency, or
 marketplace.
@@ -84,13 +117,17 @@ marketplace.
 ## Architecture
 
 ```text
- Local Windows research host               GitHub                         Azure (public)
-┌────────────────────────────────┐   ┌───────────────────────────┐   ┌────────────────────────┐
-│ self-hosted runner             │   │ Release (immutable)       │   │ ACR: metrik-api:<id>   │
-│ groundtruth-weekly-local.yml   │   │ groundtruth-release-<id>  │   │ Container App revision │
-│ PostGIS research DB (private)  │──▶│   .tar.gz + .sha256       │──▶│ smoke test             │
-│ pipeline weekly-release        │   │ weekly-release-deploy.yml │   │ rollback on failure    │
-└────────────────────────────────┘   └───────────────────────────┘   └────────────────────────┘
+Local GroundTruth research host
+  Collection / ETL / validation / authoritative analytics
+  (published-data refresh currently paused)
+                      |
+              Verified public release
+                      |
+       LorandPervizaj/metrik-public
+       HTML / CSS / JS / public JSON / reports
+                      |
+               GitHub Pages
+       Public Metrik website; no Azure runtime
 ```
 
 Inside the research run:
@@ -99,19 +136,23 @@ metrics → release artifacts. Product canonicalization is analytics-layer
 (`is_canonical_primary`); the `canonical_properties` table remains deferred.
 See [docs/architecture.md](docs/architecture.md).
 
-## Public/private data boundary
+## Public website data boundary
 
 **Stays on the research host:** raw HTML, listing text and photos, seller and
 agent contact data, the research database and its backups, pipeline state,
 logs, and `research.env`.
 
-**Crosses to the public side:** one release bundle containing `lookup_cache/`
-(aggregated market lookups, comparables, manifest with per-file SHA256) and
-`data/api/{annual_report,rent_yield}.json`. The bundle verifier rejects any
-other path, and artifact verification rejects listing-level fields.
+**Published to GitHub Pages:** explicitly selected public market lookups,
+metadata, approved recent-listing fields, frozen annual/rent-yield reports, and
+aggregate valuation grids, with an integrity manifest. Internal comparable tables,
+raw research captures, credentials, database dumps, and user submissions are not
+part of the Pages export. The entire internal cache directory is not published
+to the website.
 
-The public database holds only application schema and product writes
-(contact, feedback, events). Details: [docs/DATA_HANDLING.md](docs/DATA_HANDLING.md).
+The static website has no public runtime database and cannot store or forward
+form submissions. The retained Azure backend's product database and write paths
+are historical deployment concerns. Details:
+[docs/DATA_HANDLING.md](docs/DATA_HANDLING.md).
 
 ## Stack
 
@@ -122,7 +163,7 @@ The public database holds only application schema and product writes
 | API and site | FastAPI, Uvicorn, static HTML/JS in `web/` |
 | Research collectors | Scrapy, scrapy-playwright (research extra only) |
 | CI/CD | GitHub Actions, self-hosted Windows runner for research only |
-| Hosting | Azure Container Apps, Azure Container Registry |
+| Hosting | GitHub Pages for the current static website; legacy Azure Container Apps/Registry deployment is offline |
 | Quality | pytest, Playwright, ruff, pip-audit, gitleaks, Trivy, k6 |
 
 ## Local development
@@ -146,6 +187,10 @@ database. Use the disposable databases below for tests and load tests.
 
 ## Research pipeline
 
+**Current status:** published listing updates are paused because of
+technical difficulties. The commands below document the normal workflow; they
+do not indicate that fresh listings are currently being published.
+
 ```powershell
 uv run groundtruth pipeline weekly-release
 ```
@@ -167,6 +212,17 @@ describes when to add the Monday cron.
 
 ## Release and production deployment
 
+The current public website is published from `metrik-public`, branch `main`,
+repository root, with HTTPS enabled. A future refresh must generate and verify a
+new GroundTruth release, export only approved public artifacts, validate the
+static website, and publish the verified files to that repository. Until those
+steps resume successfully, the October 18 snapshot remains unchanged.
+
+### Historical Azure deployment workflow
+
+The following describes the retained Azure workflow. Azure is currently offline;
+this is not the deployment path serving the GitHub Pages website.
+
 1. The research job publishes `groundtruth-release-<release_id>` as a GitHub
    Release with exactly the bundle and its checksum. Existing tags are never
    overwritten.
@@ -182,10 +238,12 @@ Code-only changes go through `azure-beta-deploy.yml` on pushes to `master`; it
 keeps whichever verified data release is live. Full procedure, manual
 redeploys, and runtime settings: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Running on Azure
+## Azure deployment — currently offline
 
-Metrik runs as a single Azure Container App, `ca-metrik-api`, in East US 2. Its
-infrastructure is defined in [infra/azure/](infra/azure/).
+The Azure service is offline due to technical difficulties. The previous setup
+used the Container App `ca-metrik-api` in East US 2. Its infrastructure definitions
+remain in [infra/azure/](infra/azure/) for maintenance and recovery.
+The table below documents the historical setup, not a verified live inventory.
 
 | Piece | Setup |
 | --- | --- |
@@ -203,6 +261,10 @@ pages and API. If either step fails, the previous image is redeployed and
 smoke-tested again. Provisioning notes: [docs/AZURE_BETA.md](docs/AZURE_BETA.md).
 
 ## Telegram owner bot
+
+The commands and notifications below describe the retained backend integration.
+They are not provided by the static GitHub Pages website; Pages form submissions
+are not delivered to Telegram.
 
 A private Telegram bot keeps the owner informed and gives remote control over
 research runs. It answers only the chat configured in `TELEGRAM_CHAT_ID`, and
@@ -294,7 +356,8 @@ docs/              Current documentation; docs/history/ holds point-in-time reco
 | Task | Document |
 | --- | --- |
 | Run, monitor, and recover the research host | [docs/LOCAL_RESEARCH_RUNNER.md](docs/LOCAL_RESEARCH_RUNNER.md) |
-| Deploy, redeploy, or roll back public Metrik | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| Current static website and public release artifacts | [metrik-public](https://github.com/LorandPervizaj/metrik-public) |
+| Historical Azure deployment and rollback | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | Provision Azure resources | [docs/AZURE_BETA.md](docs/AZURE_BETA.md) |
 | Operate collectors | [docs/SCRAPERS.md](docs/SCRAPERS.md) |
 | Everyday local commands | [docs/CHEATSHEET.md](docs/CHEATSHEET.md) |
